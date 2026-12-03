@@ -1446,6 +1446,7 @@ body.rb-lb-open { overflow:hidden; }
 .rb-opnieuwmelding { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin:0 0 20px; padding:14px 16px; background:var(--robey-color-gray-1); border-radius:var(--robey-radius-small); font-size:var(--robey-text-14); line-height:1.5; }
 .rb-opnieuwmelding b { display:block; font-weight:600; }
 .rb-opnieuwmelding__dicht { flex-shrink:0; width:32px; height:32px; margin:-6px -6px 0 0; display:inline-flex; align-items:center; justify-content:center; }
+@media (max-width:799px) { .rb-otab td.rb-otab__type { white-space:normal; } }   /* Nieuwe productie past onder 800 px alleen op twee regels (gemeten) */
 .rb-okaart__onder .rb-otab__klein { order:2; flex-basis:100%; margin-top:0; font-size:var(--robey-text-13); color:var(--robey-color-gray-6); }   /* mobiel: op een eigen regel onder status en aantal */
 /* annuleren: dezelfde kaart als Winkelwagen leegmaken, als <dialog> voor de focus en Esc (Dennis, 3 december) */
 .rb-tb--annuleer { font-family:inherit; cursor:pointer; }
@@ -2278,7 +2279,7 @@ document.addEventListener('click', function (e) {
   if ((t = e.target.closest('[data-wkweg]'))) { e.preventDefault(); var kw = t.closest('.rb-wk'), lgw = document.querySelector('.rb-legen'); t.closest('.rb-acties').classList.remove('is-open'); lgw.dataset.art = kw.dataset.art; lgw.dataset.modus = kw.dataset.modus; lgw.querySelector('.rb-legen__kop').textContent = 'Artikel verwijderen?'; lgw.querySelector('.rb-legen__tekst').innerHTML = 'Alle aantallen van <b>' + kw.querySelector('.rb-wk__artikel').textContent + '</b> in deze winkelwagen gaan op 0.'; lgw.querySelector('[data-legen-ja]').textContent = 'Ja, verwijderen'; lgw.hidden = false; return; }
   if ((t = e.target.closest('[data-inklap]'))) { t.closest('.rb-wk').classList.toggle('is-ingeklapt'); return; }
   if ((t = e.target.closest('[data-wkrij]')) && window.innerWidth < 768 && !e.target.closest('[data-ga]')) { t.parentElement.classList.toggle('is-open'); return; }
-  if ((t = e.target.closest('[data-legen]'))) { e.preventDefault(); var lg = document.querySelector('.rb-legen'), m = t.closest('.rb-wagen').dataset.modus; delete lg.dataset.art; lg.dataset.modus = m; lg.querySelector('.rb-legen__kop').textContent = 'Winkelwagen leegmaken?'; lg.querySelector('.rb-legen__tekst').innerHTML = 'Alle artikelen in <b class="rb-legen__naam"></b> worden verwijderd. De andere winkelwagen blijft staan.'; lg.querySelector('[data-legen-ja]').textContent = 'Ja, leegmaken'; lg.querySelector('.rb-legen__naam').textContent = 'Winkelwagen (' + (m === 'voorraad' ? 'Voorraad' : 'Voorverkoop') + ')'; lg.hidden = false; return; }
+  if ((t = e.target.closest('[data-legen]'))) { e.preventDefault(); var lg = document.querySelector('.rb-legen'), m = t.closest('.rb-wagen').dataset.modus; delete lg.dataset.art; lg.dataset.modus = m; lg.querySelector('.rb-legen__kop').textContent = 'Winkelwagen leegmaken?'; lg.querySelector('.rb-legen__tekst').innerHTML = 'Alle artikelen in <b class="rb-legen__naam"></b> worden verwijderd. De andere winkelwagen blijft staan.'; lg.querySelector('[data-legen-ja]').textContent = 'Ja, leegmaken'; lg.querySelector('.rb-legen__naam').textContent = 'Winkelwagen (' + (m === 'voorraad' ? 'Voorraad' : 'Nieuwe productie') + ')'; lg.hidden = false; return; }
   if (e.target.closest('[data-legen-nee]')) { document.querySelector('.rb-legen').hidden = true; return; }
   if (e.target.closest('[data-legen-ja]')) { var lg2 = document.querySelector('.rb-legen'), sel = lg2.dataset.art ? '.rb-wagen[data-modus="' + lg2.dataset.modus + '"] .rb-wk[data-art="' + lg2.dataset.art + '"]' : '.rb-wagen[data-modus="' + lg2.dataset.modus + '"]'; document.querySelectorAll(sel + ' .robey-cell__input').forEach(function (v) { v.value = ''; spiegel(v); }); if (lg2.dataset.art) document.querySelector(sel).hidden = true; lg2.hidden = true; herbereken(); return; }
 });
@@ -2310,7 +2311,7 @@ function minRegel(cellen, n) {
   var p = cellen.querySelector('.rb-mx__min');
   if (n === 0 || n >= MINIMUM_VV) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'rb-mx__min'; cellen.appendChild(p); }
-  var rest = MINIMUM_VV - n; p.innerHTML = 'Minimaal ' + MINIMUM_VV + ' stuks per product in Voorverkoop: nog <b>' + rest + '</b> ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig.';
+  var rest = MINIMUM_VV - n; p.innerHTML = 'Nieuwe productie: minimaal ' + MINIMUM_VV + ' stuks per product, nog <b>' + rest + '</b> ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig.';
 }
 document.addEventListener('input', function (e) {
   var v = e.target.closest('.robey-cell__input'); if (!v) return;
@@ -2539,7 +2540,7 @@ function maxMelding(v, max) {
   var p = document.createElement('p'); p.className = 'rb-mx__max';
   var outlet = !!rij.querySelector('.rb-mx__label') || !!(v.closest('.rb-wk') && v.closest('.rb-wk').querySelector('.rb-wk__afgeprijsd'));   /* outletlabel per kleur, of afgeprijsde regel in de winkelwagen */
   var cm = v.dataset.modus === 'voorraad' && v.closest('.rb-pdp__boven') && v.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="voorverkoop"]');
-  p.innerHTML = 'Maat ' + v.dataset.maat + ': maximaal <b>' + max + '</b> leverbaar ' + (outlet ? '(outlet wordt niet aangevuld)' : '(huidige voorraad + wat nog binnenkomt)') + (cm ? ' &middot; Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest via Voorverkoop</a>' : '');
+  p.innerHTML = 'Maat ' + v.dataset.maat + ': maximaal <b>' + max + '</b> leverbaar ' + (outlet ? '(outlet wordt niet aangevuld)' : '(huidige voorraad + wat nog binnenkomt)') + (cm ? ' &middot; Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest als nieuwe productie</a>' : '');
   var cellen = rij.querySelector('.rb-mx__cellen') || rij.querySelector('.rb-wk__cellen'); (cellen || rij).appendChild(p);
 }
 document.addEventListener('click', function (e) { var w = e.target.closest('[data-modus-wissel]'); if (w) { e.preventDefault(); var knop = w.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="' + w.dataset.modusWissel + '"]'); if (knop) knop.click(); w.closest('.rb-mx__max').remove(); } });
@@ -2741,7 +2742,7 @@ function drukKaart(w, e) {
 }
 /* hetzelfde artikel en dezelfde kleur in de andere winkelwagen (voorraad of voorverkoop): de plekken en sponsornamen overnemen.
    Namen en nummers niet, want dat zijn andere stuks; elke bestelling blijft op zichzelf staan (Dennis, 3 december) */
-var WAGENNAAM = { voorraad: 'Voorraad', voorverkoop: 'Voorverkoop' };
+var WAGENNAAM = { voorraad: 'Voorraad', voorverkoop: 'Nieuwe productie' };
 function zelfdeWagen(w, art, st) {
   if (!ZELFDE_ALS_WAGEN) return '';
   var andere = w.dataset.modus === 'voorraad' ? 'voorverkoop' : 'voorraad', b = DRUK[andere + '|' + art], ow = document.querySelector('.rb-wagen[data-modus="' + andere + '"]');
