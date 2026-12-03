@@ -1529,6 +1529,8 @@ body.rb-lb-open { overflow:hidden; }
   .rb-header.is-acc .rb-paneel.rb-acc, .rb-acc .rb-paneel__in { pointer-events:none; }
   .rb-acc .rb-acc__kaart { pointer-events:auto; }
 }
+@media (min-width:900px) { .rb-mc__kaart { width:400px; max-width:none; } }   /* met Nieuwe productie paste de tel er nét naast (Dennis, 3 december) */
+@media (max-width:899px) { .rb-mc__tel { white-space:normal; } }   /* smaller kan de kaart niet breder: het bedrag gaat dan naar een tweede regel */
 /* saldo: 'account' = het bedrag in de accountknop, zonder naam; 'beurs' = de accountknop met naam, daarnaast saldoknop met icoon en bedrag,
    met het saldo in een eigen paneel onder die knop (vanaf 900; smaller gaat de knop naar Clubgegevens) */
 [data-saldo="beurs"] .rb-acc .rb-saldoblok { display:none; }
@@ -2250,7 +2252,7 @@ function herbereken() {
     ko.querySelector('.rb-ko__subtotaal').innerHTML = geld(t.b); ko.querySelector('.rb-ko__nakorting').innerHTML = geld(netto); ko.querySelector('.rb-ko__item--nakorting .rb-ko__bespaard').innerHTML = ' (− ' + geld(korting) + ')'; ko.querySelector('.rb-ko__korting').innerHTML = '− ' + geld(korting); ko.querySelector('.rb-ko__totaal').innerHTML = geld(netto);
     w.querySelector('.rb-cart__tools').style.visibility = t.n ? '' : 'hidden';
     ko.hidden = t.n === 0;
-    document.querySelectorAll('.rb-mc__tel[data-modus="' + m + '"]').forEach(function (x) { x.innerHTML = t.n + ' stuks · ' + geld(t.b); });
+    document.querySelectorAll('.rb-mc__tel[data-modus="' + m + '"]').forEach(function (x) { x.innerHTML = t.n + '&nbsp;stuks, ' + geld(netto).replace(' ', '&nbsp;'); });
   });
   var zichtbaar = function (m) { return !!document.querySelector('.rb-wagen[data-modus="' + m + '"] .rb-wk:not([hidden])'); };
   var leegNu = n === 0 && !zichtbaar('voorraad') && !zichtbaar('voorverkoop');
@@ -2540,7 +2542,7 @@ function maxMelding(v, max) {
   var p = document.createElement('p'); p.className = 'rb-mx__max';
   var outlet = !!rij.querySelector('.rb-mx__label') || !!(v.closest('.rb-wk') && v.closest('.rb-wk').querySelector('.rb-wk__afgeprijsd'));   /* outletlabel per kleur, of afgeprijsde regel in de winkelwagen */
   var cm = v.dataset.modus === 'voorraad' && v.closest('.rb-pdp__boven') && v.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="voorverkoop"]');
-  p.innerHTML = 'Maat ' + v.dataset.maat + ': maximaal <b>' + max + '</b> leverbaar ' + (outlet ? '(outlet wordt niet aangevuld)' : '(huidige voorraad + wat nog binnenkomt)') + (cm ? ' &middot; Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest als nieuwe productie</a>' : '');
+  p.innerHTML = 'Maat ' + v.dataset.maat + ': maximaal <b>' + max + '</b> leverbaar ' + (outlet ? '(outlet wordt niet aangevuld)' : '(huidige voorraad + wat nog binnenkomt)') + (cm ? '. Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest als nieuwe productie</a>' : '');
   var cellen = rij.querySelector('.rb-mx__cellen') || rij.querySelector('.rb-wk__cellen'); (cellen || rij).appendChild(p);
 }
 document.addEventListener('click', function (e) { var w = e.target.closest('[data-modus-wissel]'); if (w) { e.preventDefault(); var knop = w.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="' + w.dataset.modusWissel + '"]'); if (knop) knop.click(); w.closest('.rb-mx__max').remove(); } });
