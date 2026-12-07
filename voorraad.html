@@ -1535,11 +1535,11 @@ body.rb-lb-open { overflow:hidden; }
    maat, en Voorraad dekt ook maten in nabestelling. De gekozen knop in de kleur van dat label (Dennis, 7 december) */
 .rb-modusrij { display:flex; flex-wrap:wrap; gap:8px; padding:0; background:none; border-radius:0; }
 .rb-modus { height:44px; padding:0 14px; gap:5px; justify-content:flex-start; border-radius:var(--robey-radius-small); box-shadow:none; color:var(--robey-color-black); }
-/* de rand in de eigen kleur zegt welk type het is, de vulling met de tint welke gekozen is (optie B, Dennis, 7 december) */
+/* niet gekozen: wit met een lichtgrijze rand; gekozen: tint en rand in de eigen kleur. Twee gekleurde randen waren rommelig (Dennis, 7 december) */
 .rb-modus[data-modus="voorraad"] { --rb-modus-kleur:var(--robey-color-green); --rb-modus-tint:var(--robey-color-green-tint); }
 .rb-modus[data-modus="voorverkoop"] { --rb-modus-kleur:var(--robey-color-blue); --rb-modus-tint:var(--robey-color-blue-tint); }
-.rb-modus { background:var(--robey-color-white); box-shadow:inset 0 0 0 1px var(--rb-modus-kleur); }
-.rb-modus:hover { background:var(--robey-color-white); box-shadow:inset 0 0 0 1.5px var(--rb-modus-kleur); color:var(--robey-color-black); }
+.rb-modus { background:var(--robey-color-white); box-shadow:inset 0 0 0 1px var(--robey-color-gray-3); }
+.rb-modus:hover { background:var(--robey-color-white); box-shadow:inset 0 0 0 1px var(--robey-color-gray-5); color:var(--robey-color-black); }
 .rb-modus.is-aan, .rb-modus.is-aan:hover { background:var(--rb-modus-tint); box-shadow:inset 0 0 0 1.5px var(--rb-modus-kleur); color:var(--robey-color-black); }
 .rb-modus[data-modus] .rb-modus__badge { padding:0; background:none; color:inherit; font-size:inherit; font-weight:400; line-height:inherit; border-radius:0; }   /* aantal als (15), zoals bij de winkelwagen: een gekleurde pil was druk en leek te zeggen dat alles op voorraad is (Dennis, 7 december) */
 .rb-modus .rb-modus__badge::before { content:"("; }
@@ -1548,9 +1548,11 @@ body.rb-lb-open { overflow:hidden; }
 .rb-ordertype .rb-sectiekop { font-size:var(--robey-text-14); font-weight:600; letter-spacing:0; text-transform:none; color:var(--robey-color-black); }   /* geen klein grijs kopje in hoofdletters */
 @media (min-width:768px) { .rb-modus { height:38px; } }
 .rb-mx__max, .rb-mx__min, .rb-mx__na { margin-top:6px; }   /* samen met de gap 12 px onder de laatste maatcellen (Dennis, 3 december) */
-.rb-mx__na { grid-column:1 / -1; display:flex; align-items:center; gap:8px; padding:8px 12px; font-size:var(--robey-text-13); line-height:1.5; background:var(--robey-color-orange-tint); }
-.rb-mx__na b { font-weight:600; }
-.rb-mx__na .robey-dot { flex-shrink:0; width:8px; height:8px; }
+/* nalevering en minimum: dezelfde regel onder de maten, alleen de achtergrond verschilt (Dennis, 7 december) */
+.rb-mx__na, .rb-mx__min { grid-column:1 / -1; display:flex; align-items:center; gap:8px; padding:8px 12px; font-size:var(--robey-text-13); line-height:1.5; border-top:0; }
+.rb-mx__na { background:var(--robey-color-orange-tint); }
+.rb-mx__na b, .rb-mx__min b { font-weight:600; }
+.rb-mx__na .robey-dot, .rb-mx__min .robey-dot { flex-shrink:0; width:8px; height:8px; }
 /* saldo: 'account' = het bedrag in de accountknop, zonder naam; 'beurs' = de accountknop met naam, daarnaast saldoknop met icoon en bedrag,
    met het saldo in een eigen paneel onder die knop (vanaf 900; smaller gaat de knop naar Clubgegevens) */
 [data-saldo="beurs"] .rb-acc .rb-saldoblok { display:none; }
@@ -2364,7 +2366,7 @@ function minRegel(cellen, n) {
   var p = cellen.querySelector('.rb-mx__min');
   if (n === 0 || n >= MINIMUM_VV) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'rb-mx__min'; cellen.appendChild(p); }
-  var rest = MINIMUM_VV - n; p.innerHTML = 'Nieuwe productie: minimaal ' + MINIMUM_VV + ' stuks per product, nog <b>' + rest + '</b> ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig.';
+  var rest = MINIMUM_VV - n; p.innerHTML = '<span class="robey-dot robey-dot--preorder"></span><span><b>Nog ' + rest + ' ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig</b>, nieuwe productie vanaf ' + MINIMUM_VV + ' stuks per product</span>';
 }
 document.addEventListener('input', function (e) {
   var v = e.target.closest('.robey-cell__input'); if (!v) return;
