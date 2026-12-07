@@ -2359,14 +2359,14 @@ function naRegel(cellen, na, n) {
   var p = cellen.querySelector('.rb-mx__na');
   if (!na) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'rb-mx__na'; cellen.appendChild(p); }
-  p.innerHTML = '<span class="robey-dot robey-dot--backorder"></span><span><b>' + na + ' van de ' + n + ' stuks in nalevering</b>, die volgen zodra ze binnen zijn</span>';
+  p.innerHTML = '<span class="robey-dot robey-dot--backorder"></span><span><b>' + na + ' van de ' + n + ' stuks in nalevering</b>. Deze volgen zodra ze binnen zijn.</span>';
 }
 function minRegel(cellen, n) {
   if (!cellen) return;
   var p = cellen.querySelector('.rb-mx__min');
   if (n === 0 || n >= MINIMUM_VV) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'rb-mx__min'; cellen.appendChild(p); }
-  var rest = MINIMUM_VV - n; p.innerHTML = '<span class="robey-dot robey-dot--preorder"></span><span><b>Nog ' + rest + ' ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig</b>, nieuwe productie vanaf ' + MINIMUM_VV + ' stuks per product</span>';
+  var rest = MINIMUM_VV - n; p.innerHTML = '<span class="robey-dot robey-dot--preorder"></span><span><b>Nog ' + rest + ' ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig</b>. Nieuwe productie is vanaf ' + MINIMUM_VV + ' stuks per product.</span>';
 }
 document.addEventListener('input', function (e) {
   var v = e.target.closest('.robey-cell__input'); if (!v) return;
