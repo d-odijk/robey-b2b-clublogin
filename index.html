@@ -1540,15 +1540,18 @@ body.rb-lb-open { overflow:hidden; }
 .rb-modus[data-modus="voorraad"] { --rb-modus-kleur:var(--robey-color-black); --rb-modus-tint:var(--robey-color-gray-1); }
 /* labels vol, met witte tekst: lichtgrijs las als uitgeschakeld naast het blauw (Dennis, 7 december) */
 .robey-cart-label--stock { background:var(--robey-color-black); color:var(--robey-color-white); }
-.robey-cart-label--preorder { background:var(--robey-color-blue-tint); color:var(--robey-color-blue); }   /* proef: lichtblauw, als de cellen van Nieuwe productie (Dennis, 7 december) */
+.robey-cart-label--preorder { background:var(--robey-color-blue-tint); color:var(--rb-np-tekst); }   /* proef: lichtblauw, als de cellen van Nieuwe productie (Dennis, 7 december) */
+/* rondere hoeken, naar Shopify's themalabel; een lichtere letter (500) geprobeerd en teruggezet (Dennis, 8 december) */
+.robey-cart-label { border-radius:6px; }
 .rb-modus[data-modus="voorverkoop"] { --rb-modus-kleur:var(--robey-color-blue); --rb-modus-tint:var(--robey-color-blue-tint); }
 .rb-modus { background:var(--robey-color-white); box-shadow:inset 0 0 0 1px var(--robey-color-gray-3); }
 .rb-modus:hover { background:var(--robey-color-white); box-shadow:inset 0 0 0 1px var(--robey-color-gray-5); color:var(--robey-color-black); }
 .rb-modus.is-aan, .rb-modus.is-aan:hover { background:var(--rb-modus-kleur); box-shadow:none; color:var(--robey-color-white); }   /* gekozen: zoals het label (Dennis, 7 december) */
-.rb-modus[data-modus="voorverkoop"].is-aan, .rb-modus[data-modus="voorverkoop"].is-aan:hover { background:var(--rb-modus-tint); color:var(--rb-modus-kleur); }   /* Nieuwe productie lichtblauw, als het label */
+.rb-modus[data-modus="voorverkoop"].is-aan, .rb-modus[data-modus="voorverkoop"].is-aan:hover { background:var(--rb-modus-tint); color:var(--rb-np-tekst); }   /* Nieuwe productie lichtblauw, als het label */
+.rb-modus { border-radius:6px; }   /* zelfde hoeken als het label */
 /* Nieuwe productie: lichtblauw een tikje donkerder, zodat het op wit staat en dichter bij het zwart van Voorraad komt; tekst 6:1.
    IJsblauw en lavendel geprobeerd (Dennis, 8 december) */
-.robey-cell--preorder, .robey-dot--preorder, .robey-cart-label--preorder, .rb-modus[data-modus="voorverkoop"] { --robey-color-blue:#0D4AB3; --robey-color-blue-tint:#D6E3F8; }
+.robey-cell--preorder, .robey-dot--preorder, .robey-cart-label--preorder, .rb-modus[data-modus="voorverkoop"] { --robey-color-blue:#0D4AB3; --robey-color-blue-tint:#D6E3F8; --rb-np-tekst:#0B2A5C; }   /* tekst bijna zwart, dichter bij Voorraad; Canvas-lavendel, B2C-lila en B2C-mint geprobeerd, mint leek op een gevulde voorraadcel (Dennis, 8 december) */
 .rb-modus[data-modus] .rb-modus__badge { padding:0; background:none; color:inherit; font-size:inherit; font-weight:400; line-height:inherit; border-radius:0; }   /* aantal als (15), zoals bij de winkelwagen: een gekleurde pil was druk en leek te zeggen dat alles op voorraad is (Dennis, 7 december) */
 .rb-modus .rb-modus__badge::before { content:"("; }
 .rb-modus .rb-modus__badge::after { content:")"; }
