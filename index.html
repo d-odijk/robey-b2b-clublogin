@@ -1552,11 +1552,15 @@ body.rb-lb-open { overflow:hidden; }
 .rb-modus[data-modus="voorverkoop"] .rb-modus__badge { background:var(--robey-color-blue-tint); color:var(--rb-np-tekst); }   /* zoals .robey-cart-label--preorder */
 .rb-modus .rb-modus__stuks { display:none; }
 @media (max-width:767px) { .rb-modus { gap:6px; height:44px; padding:0 8px; } }   /* tikvlak 44 px */
-.rb-mx__max, .rb-mx__min, .rb-mx__na { margin-top:6px; }   /* samen met de gap 12 px onder de laatste maatcellen (Dennis, 3 december) */
+.rb-mx__min, .rb-mx__na { margin-top:6px; }   /* samen met de gap 12 px onder de laatste maatcellen (Dennis, 3 december) */
 /* nalevering en minimum: dezelfde regel onder de maten, alleen de achtergrond verschilt (Dennis, 7 december) */
 .rb-mx__na, .rb-mx__min { grid-column:1 / -1; display:flex; align-items:center; gap:8px; padding:8px 12px; font-size:var(--robey-text-13); line-height:1.5; border-top:0; }
 .rb-mx__na { background:var(--robey-color-orange-tint); }
 .rb-mx__na b, .rb-mx__min b { font-weight:600; }
+.rb-mx__na a { text-decoration:underline; text-underline-offset:2px; }
+/* groene maat met meer dan de voorraad: de vulling oranje, zoals in de huidige B2B; de lijn blijft groen, want de maat is op voorraad
+   en alleen een deel van jouw aantal komt later (Dennis, 8 december) */
+.robey-cell--stock.is-filled.is-deels .robey-cell__input { background:var(--robey-color-orange-tint); }
 .rb-mx__na .robey-dot, .rb-mx__min .robey-dot { flex-shrink:0; width:8px; height:8px; }
 /* uitverkocht, komt niet terug: grijs en niet in te vullen (HANDOVER, celstaten) */
 .robey-cell--soldout .robey-cell__input { border-top-color:var(--robey-color-gray-3); background:var(--robey-color-gray-1); cursor:not-allowed; }
@@ -2259,7 +2263,7 @@ function herbereken() {
     var m = k.dataset.modus, kn = 0, kb = 0, rest = 0;
     k.querySelectorAll('.rb-wk__rij').forEach(function (rij) {
       var n = 0, p = parseFloat(rij.dataset.prijs), chips = '';
-      rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; tot[m].na += naAantal(v, w); v.closest('.robey-cell').classList.toggle('is-filled', w > 0); if (w) chips += '<span class="rb-chip">' + v.dataset.maat + ' <b>' + w + '</b></span>'; });
+      rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; tot[m].na += naAantal(v, w); celStand(v, w); v.closest('.robey-cell').classList.toggle('is-filled', w > 0); if (w) chips += '<span class="rb-chip">' + v.dataset.maat + ' <b>' + w + '</b></span>'; });
       rij.querySelector('.rb-wk__rijaantal').textContent = n; rij.querySelector('.rb-wk__rijprijs').innerHTML = geld(n * p);
       rij.querySelector('.rb-wk__rijtel').textContent = n + (n === 1 ? ' stuk' : ' stuks'); rij.querySelector('.rb-wk__rijbedrag').innerHTML = geld(n * p); rij.querySelector('.rb-wk__chips').innerHTML = chips;
       rij.classList.toggle('is-leeg', n === 0); if (n === 0) rest++; if (n > 0) tot[m].a++;
@@ -2320,7 +2324,7 @@ function mxHerbereken(mx) {
   var prijs = parseFloat(mx.dataset.prijs), totaal = 0, totaalNa = 0;
   mx.querySelectorAll('.rb-mx__rij').forEach(function (rij) {
     var n = 0, na = 0;
-    rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; na += naAantal(v, w); v.closest('.robey-cell').classList.toggle('is-filled', w > 0); });
+    rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; na += naAantal(v, w); celStand(v, w); v.closest('.robey-cell').classList.toggle('is-filled', w > 0); });
     rij.querySelector('.rb-mx__aantal').textContent = n;
     rij.querySelector('.rb-mx__bedrag').textContent = geld(n * prijs);
     var tel = rij.querySelector('.rb-mx__tel'); tel.textContent = n + ' stuks'; tel.classList.toggle('is-leeg', n === 0);
@@ -2345,12 +2349,21 @@ function naAantal(v, w) {
   var nu = /\((\d+)\)/.exec(v.closest('.robey-cell').querySelector('.robey-cell__stock').textContent);
   return nu ? Math.max(0, w - parseInt(nu[1], 10)) : 0;
 }
-/* nalevering per kleur, onder de maten van die kleur (Dennis, 7 december) */
+/* groene maat met meer dan de voorraad: een deel komt later. is-max: de maat staat op het maximum, voor "Meer nodig?" in de
+   naleveringsregel; "max 42" in de cel is weer weggehaald (Dennis, 8 december) */
+function celStand(v, w) {
+  var cel = v.closest('.robey-cell'), max = parseInt(v.dataset.max, 10);
+  cel.classList.toggle('is-max', !isNaN(max) && w > 0 && w >= max);
+  cel.classList.toggle('is-deels', v.dataset.staat === 'voorraad' && naAantal(v, w) > 0);
+}
+/* nalevering per kleur, onder de maten van die kleur (Dennis, 7 december); zonder "Deze volgen zodra ze binnen zijn" (Dennis, 8 december).
+   Staat een maat op het maximum, dan de weg naar Nieuwe productie erachter (Dennis, 8 december) */
 function naRegel(cellen, na, n) {
   var p = cellen.querySelector('.rb-mx__na');
   if (!na) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'rb-mx__na'; cellen.appendChild(p); }
-  p.innerHTML = '<span class="robey-dot robey-dot--backorder"></span><span><b>' + na + ' van de ' + n + ' stuks in nalevering</b>. Deze volgen zodra ze binnen zijn. De verwachte datum zie je via <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"none\" stroke-width=\"0\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"vertical-align:-1px\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#898989\" stroke=\"none\"/><rect x=\"10.8\" y=\"9.8\" width=\"2.4\" height=\"8\" rx=\"1.2\" fill=\"#ffffff\" stroke=\"none\"/><circle cx=\"12\" cy=\"6.6\" r=\"1.5\" fill=\"#ffffff\" stroke=\"none\"/></svg> bij de maat.</span>';
+  p.innerHTML = '<span class="robey-dot robey-dot--backorder"></span><span><b>' + na + ' van de ' + n + ' stuks in nalevering</b>. De verwachte datum zie je via <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"none\" stroke-width=\"0\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"vertical-align:-1px\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#898989\" stroke=\"none\"/><rect x=\"10.8\" y=\"9.8\" width=\"2.4\" height=\"8\" rx=\"1.2\" fill=\"#ffffff\" stroke=\"none\"/><circle cx=\"12\" cy=\"6.6\" r=\"1.5\" fill=\"#ffffff\" stroke=\"none\"/></svg> bij de maat.'
+    + (cellen.querySelector('.robey-cell.is-max') && cellen.closest('.rb-pdp__boven') && cellen.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="voorverkoop"]') ? ' Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest als nieuwe productie</a>' : '') + '</span>';
 }
 function minRegel(cellen, n) {
   if (!cellen) return;
@@ -2363,7 +2376,7 @@ document.addEventListener('input', function (e) {
   var v = e.target.closest('.robey-cell__input'); if (!v) return;
   v.value = v.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
   document.querySelectorAll('.rb-mx__max').forEach(function (m) { m.remove(); });   /* de vorige bovengrensmelding verdwijnt pas bij de volgende wijziging in een cel */
-  var max = parseInt(v.dataset.max, 10); if (!isNaN(max) && (parseInt(v.value, 10) || 0) > max) { v.value = max; maxMelding(v, max); }
+  var max = parseInt(v.dataset.max, 10); if (!isNaN(max) && (parseInt(v.value, 10) || 0) > max) v.value = max;
   var mx = v.closest('.rb-mx'); if (mx) mxHerbereken(mx); else v.closest('.robey-cell').classList.toggle('is-filled', (parseInt(v.value, 10) || 0) > 0);
   spiegel(v); herbereken();
 });
@@ -2580,17 +2593,7 @@ function naFilter(aan) {
   var k = p.querySelector('[data-nafilter]'); if (k) k.classList.toggle('is-aan', aan);
 }
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-nafilter]'); if (t) naFilter(!t.classList.contains('is-aan')); });
-/* bovengrens per maat: meer dan leverbaar wordt teruggezet naar het maximum, met een melding in de kleurrij */
-function maxMelding(v, max) {
-  var rij = v.closest('.rb-mx__rij') || v.closest('.rb-wk__rij'); if (!rij) return;
-  var oud = rij.querySelector('.rb-mx__max'); if (oud) oud.remove();
-  var p = document.createElement('p'); p.className = 'rb-mx__max';
-  var outlet = !!rij.querySelector('.rb-mx__label') || !!(v.closest('.rb-wk') && v.closest('.rb-wk').querySelector('.rb-wk__afgeprijsd'));   /* outletlabel per kleur, of afgeprijsde regel in de winkelwagen */
-  var cm = v.dataset.modus === 'voorraad' && v.closest('.rb-pdp__boven') && v.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="voorverkoop"]');
-  p.innerHTML = 'Van maat ' + v.dataset.maat + (max === 1 ? ' is <b>1</b> stuk' : ' zijn <b>' + max + '</b> stuks') + ' leverbaar' + (outlet ? '. Outlet wordt niet aangevuld.' : ', inclusief wat nog binnenkomt.') + (cm ? '<br>Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest als nieuwe productie</a>' : '');
-  var cellen = rij.querySelector('.rb-mx__cellen') || rij.querySelector('.rb-wk__cellen'); (cellen || rij).appendChild(p);
-}
-document.addEventListener('click', function (e) { var w = e.target.closest('[data-modus-wissel]'); if (w) { e.preventDefault(); var knop = w.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="' + w.dataset.modusWissel + '"]'); if (knop) knop.click(); w.closest('.rb-mx__max').remove(); } });
+document.addEventListener('click', function (e) { var w = e.target.closest('[data-modus-wissel]'); if (w) { e.preventDefault(); var knop = w.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="' + w.dataset.modusWissel + '"]'); if (knop) knop.click(); } });
 /* breedte-indicator: laat zien in welk breakpoint je zit; bij een breedtewissel springen de sliders terug naar het begin */
 function breedte() {
   document.querySelector('.rb-breedte').textContent = window.innerWidth + 'px';
