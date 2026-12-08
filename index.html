@@ -2259,7 +2259,7 @@ function herbereken() {
     var m = k.dataset.modus, kn = 0, kb = 0, rest = 0;
     k.querySelectorAll('.rb-wk__rij').forEach(function (rij) {
       var n = 0, p = parseFloat(rij.dataset.prijs), chips = '';
-      rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; if (v.dataset.staat === 'nalevering') tot[m].na += w; v.closest('.robey-cell').classList.toggle('is-filled', w > 0); if (w) chips += '<span class="rb-chip">' + v.dataset.maat + ' <b>' + w + '</b></span>'; });
+      rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; tot[m].na += naAantal(v, w); v.closest('.robey-cell').classList.toggle('is-filled', w > 0); if (w) chips += '<span class="rb-chip">' + v.dataset.maat + ' <b>' + w + '</b></span>'; });
       rij.querySelector('.rb-wk__rijaantal').textContent = n; rij.querySelector('.rb-wk__rijprijs').innerHTML = geld(n * p);
       rij.querySelector('.rb-wk__rijtel').textContent = n + (n === 1 ? ' stuk' : ' stuks'); rij.querySelector('.rb-wk__rijbedrag').innerHTML = geld(n * p); rij.querySelector('.rb-wk__chips').innerHTML = chips;
       rij.classList.toggle('is-leeg', n === 0); if (n === 0) rest++; if (n > 0) tot[m].a++;
@@ -2320,7 +2320,7 @@ function mxHerbereken(mx) {
   var prijs = parseFloat(mx.dataset.prijs), totaal = 0, totaalNa = 0;
   mx.querySelectorAll('.rb-mx__rij').forEach(function (rij) {
     var n = 0, na = 0;
-    rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; if (v.dataset.staat === 'nalevering') na += w; v.closest('.robey-cell').classList.toggle('is-filled', w > 0); });
+    rij.querySelectorAll('.robey-cell__input').forEach(function (v) { var w = parseInt(v.value, 10) || 0; n += w; na += naAantal(v, w); v.closest('.robey-cell').classList.toggle('is-filled', w > 0); });
     rij.querySelector('.rb-mx__aantal').textContent = n;
     rij.querySelector('.rb-mx__bedrag').textContent = geld(n * prijs);
     var tel = rij.querySelector('.rb-mx__tel'); tel.textContent = n + ' stuks'; tel.classList.toggle('is-leeg', n === 0);
@@ -2338,6 +2338,13 @@ function mxHerbereken(mx) {
 var MINIMUM_VV = 15;   /* minimum per productkleur in Voorverkoop; op het scherm heet dat "per product", want in het ERP en in Shopify is elke kleur een eigen product (RS5005-900) */
 var MOD = { voorraad: 'stock', nalevering: 'backorder', voorverkoop: 'preorder' };   /* interne toestand -> Engelse klassemodifier */
 /* gele regel in het cellenraster van een kleurrij zolang die kleur tussen 1 en 14 stuks staat; n = 0 haalt de regel weg */
+/* wat later komt: alles in een oranje maat, en in een groene maat wat boven de voorraad "(44)" uitkomt (Dennis, 8 december) */
+function naAantal(v, w) {
+  if (v.dataset.staat === 'nalevering') return w;
+  if (v.dataset.staat !== 'voorraad') return 0;
+  var nu = /\((\d+)\)/.exec(v.closest('.robey-cell').querySelector('.robey-cell__stock').textContent);
+  return nu ? Math.max(0, w - parseInt(nu[1], 10)) : 0;
+}
 /* nalevering per kleur, onder de maten van die kleur (Dennis, 7 december) */
 function naRegel(cellen, na, n) {
   var p = cellen.querySelector('.rb-mx__na');
@@ -2415,13 +2422,13 @@ function mpInhoud(kleur, maat, nu, staat, ow) {
   var rij = function (l, r) { return '<div class="rb-mp__rij"><span class="rb-mp__label">' + l + '</span><span class="rb-mp__waarde">' + r + '</span></div>'; };
   var stip = function (k) { return '<span class="robey-dot robey-dot--' + (MOD[k] || k) + ' rb-mp__stip"></span>'; };
   var h = '<div class="rb-mp__kop">' + kleur + ' · ' + maat + '</div>';
-  if (staat === 'uitverkocht') h += rij('Nu beschikbaar', '<b>0 stuks</b>, geen aanvulling');
+  if (staat === 'uitverkocht') h += rij('Nu beschikbaar', '<b>0 stuks</b>, komt niet meer terug');
   else if (staat === 'voorverkoop') h += rij('Verwacht', stip('voorverkoop') + '<b>vanaf 1 juli 2027</b>');
   else {
     h += rij('Nu beschikbaar', stip(nu ? 'voorraad' : 'nalevering') + '<b>' + nu + ' stuks</b>');
     if (nu < 100) {
       var lev = '', som = nu;
-      (ow ? [['23 okt 2026', Math.round(ow * 0.4)], ['23 nov 2026', ow - Math.round(ow * 0.4)]] : [['23 okt 2026', 201], ['23 nov 2026', 855]]).forEach(function (v) { som += v[1]; lev += '<div class="rb-mp__lever"><span>' + v[0] + '</span><span><b>' + String(som).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '</b> <span class="rb-mp__plus">(+' + v[1] + ')</span></span></div>'; });
+      (ow ? [['19 jan 2027', Math.round(ow * 0.4)], ['16 feb 2027', ow - Math.round(ow * 0.4)]] : [['19 jan 2027', 201], ['16 feb 2027', 855]]).forEach(function (v) { som += v[1]; lev += '<div class="rb-mp__lever"><span>' + v[0] + '</span><span><b>' + String(som).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '</b> <span class="rb-mp__plus">(+' + v[1] + ')</span></span></div>'; });
       h += rij('Beschikbaar vanaf', lev);
     }
   }
