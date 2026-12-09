@@ -1773,6 +1773,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
 .rb-spelers__kop { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:16px 16px 8px; }
 .rb-spelers__kop h2 { margin:0; font-size:var(--robey-text-18); font-weight:800; }
 .rb-spelers__sub { margin:2px 0 0; font-size:var(--robey-text-13); color:var(--robey-color-gray-6); }
+.rb-spelers__uitleg { margin:10px 0 0; font-size:var(--robey-text-14); line-height:1.5; }
 .rb-spelers__sluit { width:44px; height:44px; margin:-10px -10px 0 0; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
 .rb-spelers__tabel { flex:1; overflow:auto; padding:0 16px 12px; }
 .rb-spelers__rij { display:grid; grid-template-columns:44px repeat(var(--k), minmax(0, 1fr)); gap:8px; align-items:center; padding:3px 0; }
@@ -2114,7 +2115,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
   </section>
   
 </div>
-<div class="rb-legen" hidden><div class="rb-legen__achter" data-legen-nee></div><div class="rb-legen__kaart"><div class="rb-legen__kop">Winkelwagen leegmaken?</div><p class="rb-legen__tekst">Alle artikelen in <b class="rb-legen__naam">Winkelwagen (Voorraad)</b> worden verwijderd. De andere winkelwagen blijft staan.</p><div class="rb-legen__knoppen"><button type="button" class="robey-button robey-button--outline" data-legen-nee>Annuleren</button><button type="button" class="robey-button rb-legen__ja" data-legen-ja>Ja, leegmaken</button></div></div></div><div class="rb-spelers" hidden><div class="rb-spelers__achter" data-spelers-dicht></div><div class="rb-spelers__kaart" role="dialog" aria-modal="true" aria-labelledby="rb-spelers-kop"><div class="rb-spelers__kop"><div><h2 id="rb-spelers-kop">Namen en nummers</h2><p class="rb-spelers__sub"></p></div><button type="button" class="rb-spelers__sluit" data-spelers-dicht aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="rb-spelers__tabel"></div><div class="rb-spelers__voet"><span class="rb-spelers__tel"></span><button type="button" class="robey-button robey-button--black" data-spelers-dicht>Klaar</button></div></div></div></main>
+<div class="rb-legen" hidden><div class="rb-legen__achter" data-legen-nee></div><div class="rb-legen__kaart"><div class="rb-legen__kop">Winkelwagen leegmaken?</div><p class="rb-legen__tekst">Alle artikelen in <b class="rb-legen__naam">Winkelwagen (Voorraad)</b> worden verwijderd. De andere winkelwagen blijft staan.</p><div class="rb-legen__knoppen"><button type="button" class="robey-button robey-button--outline" data-legen-nee>Annuleren</button><button type="button" class="robey-button rb-legen__ja" data-legen-ja>Ja, leegmaken</button></div></div></div><div class="rb-spelers" hidden><div class="rb-spelers__achter" data-spelers-dicht></div><div class="rb-spelers__kaart" role="dialog" aria-modal="true" aria-labelledby="rb-spelers-kop"><div class="rb-spelers__kop"><div><h2 id="rb-spelers-kop">Namen en nummers</h2><p class="rb-spelers__sub"></p><p class="rb-spelers__uitleg">Komt er op een stuk niets? Vul dan een streepje (-) in. Daarvoor betaal je niets.</p></div><button type="button" class="rb-spelers__sluit" data-spelers-dicht aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="rb-spelers__tabel"></div><div class="rb-spelers__voet"><span class="rb-spelers__tel"></span><button type="button" class="robey-button robey-button--black" data-spelers-dicht>Klaar</button></div></div></div></main>
 <main class="rb-scherm" id="rb-zoek"><div class="rb-wrap rb-pagina">
   <div class="rb-kruimel"><a href="#" data-ga="home">Home</a> <span class="rb-kruimel__sep">/</span> <span class="rb-kruimel__hier">Zoeken</span></div>
   <div class="rb-pagkop">
@@ -2722,7 +2723,13 @@ function drukIngevuld(st, kol, stuks) {
   return stuks.filter(function (s) { var r = st.spelers[s.sleutel] || {}; return kol.every(function (o) { return (r[o.k] || '').trim(); }); }).length;
 }
 function drukPerStuk(st, art) { return drukGekozen(st, art).reduce(function (som, o) { return som + (o.prijs || 0); }, 0); }   /* in 'opties' heeft de sponsor geen prijs */
-function drukKosten(w, art) { return drukPerStuk(drukStaat(w.dataset.modus, art), art) * drukStukken(w, art).length; }
+/* een streepje betekent: op dit stuk niets, en dan ook geen kosten; namen en nummers blijven verplicht, zodat niemand ze vergeet (Dennis, 9 december) */
+function drukGeen(v) { return /^[-\u2013\u2014]$/.test((v || '').trim()); }
+function drukAantal(st, o, stuks) { return o.groep === 'speler' ? stuks.filter(function (s) { return !drukGeen((st.spelers[s.sleutel] || {})[o.k]); }).length : stuks.length; }
+function drukKosten(w, art) {
+  var st = drukStaat(w.dataset.modus, art), stuks = drukStukken(w, art);
+  return drukGekozen(st, art).reduce(function (som, o) { return som + (o.prijs || 0) * drukAantal(st, o, stuks); }, 0);
+}
 function drukSponsor(st, art) { return drukGekozen(st, art).some(function (o) { return o.prijs == null; }); }
 function drukPrijs(o) { return o.prijs == null ? 'n.t.b. door retailer' : geld(o.prijs) + ' per stuk';
 }
@@ -2741,7 +2748,7 @@ function drukSpelersBlok(st, art, stuks, mist) {
   var kol = drukKolommen(st, art); if (!kol.length) return '';
   var label = spelersLabel(kol), fout = mist && mist.spelers;
   return '<div class="rb-druk__spelers' + (fout ? ' is-fout' : '') + '"><button type="button" class="robey-button robey-button--black rb-druk__spelersknop" data-spelers>' + label + ' invullen</button><span class="rb-druk__ingevuld">' + drukIngevuld(st, kol, stuks) + ' van ' + stuks.length + ' ingevuld</span>'
-       + (fout ? '<span class="rb-druk__fout">Vul alle ' + label.toLowerCase() + ' in om verder te gaan.</span>' : '') + '</div>';
+       + (fout ? '<span class="rb-druk__fout">Vul alle ' + label.toLowerCase() + ' in om verder te gaan. Komt er op een stuk niets, vul dan een streepje (-) in.</span>' : '') + '</div>';
 }
 /* de naam van de sponsor op een plek, in beide modellen; leeg kan de club niet verder */
 function sponsorVeld(st, art, l, mist) {
@@ -2951,7 +2958,8 @@ function ovDruk(w, id) {
     };
     druk = gekozen.map(function (o) {
       var tekst = o.tekst ? ': ' + attr((st.tekst[o.l] || '').trim()) : '';
-      return regel('<span class="rb-druk__letter">' + o.l + '</span>', o.naam + tekst, o.prijs == null ? '' : stuks.length + ' &times; ' + geld(o.prijs), o.prijs == null ? 'n.t.b.' : geld(o.prijs * stuks.length));
+      var n = drukAantal(st, o, stuks);
+      return regel('<span class="rb-druk__letter">' + o.l + '</span>', o.naam + tekst, o.prijs == null ? '' : n + ' &times; ' + geld(o.prijs), o.prijs == null ? 'n.t.b.' : geld(o.prijs * n));
     }).join('')
       + (perStuk && gekozen.length > 1 ? regel('<span></span>', 'Totaal bedrukking', '', geld(drukKosten(w, id)), ' rb-ov__optie--totaal') : '')   /* bij één optie zegt het totaal niets nieuws */
       + (drukSponsor(st, id) ? '<span class="rb-ov__klein">Sponsor: prijs n.t.b. door ' + RETAILER + '</span>' : '');
@@ -3014,7 +3022,7 @@ function spelersOpen(w, art) {
     if (meer && s.kleur !== vorige) { html += '<p class="rb-spelers__kleur">' + s.kleurnaam + '</p>'; vorige = s.kleur; }
     var r = st.spelers[s.sleutel] || {};
     html += '<div class="rb-spelers__rij"' + stijl + '><span class="rb-spelers__maat">' + s.maat + '</span>' + kol.map(function (o) {
-      return '<input data-sp="' + s.sleutel + '" data-sp-optie="' + o.k + '"' + (o.veld === 'nummer' ? ' inputmode="numeric" maxlength="3"' : ' maxlength="20"')
+      return '<input data-sp="' + s.sleutel + '" data-sp-optie="' + o.k + '"' + (o.veld === 'nummer' ? ' data-sp-nummer maxlength="3"' : ' maxlength="20"')
            + ' autocomplete="off" aria-label="' + o.naam + ', maat ' + s.maat + '" value="' + attr(r[o.k] || '') + '">';
     }).join('') + '</div>';
   });
@@ -3108,7 +3116,7 @@ document.addEventListener('input', function (e) {
     return;
   }
   x = e.target.closest('[data-sp]'); if (!x || !SP) return;
-  if (x.inputMode === 'numeric') x.value = x.value.replace(/[^0-9]/g, '');
+  if (x.hasAttribute('data-sp-nummer') && !drukGeen(x.value)) x.value = x.value.replace(/[^0-9]/g, '');   /* cijfers of een streepje; het cijfertoetsenbord van iOS heeft geen streepje */
   var st = drukStaat(SP.w.dataset.modus, SP.art); (st.spelers[x.dataset.sp] = st.spelers[x.dataset.sp] || {})[x.dataset.spOptie] = x.value;
   spelersTel();
 });
