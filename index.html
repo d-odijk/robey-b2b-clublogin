@@ -1446,7 +1446,6 @@ body.rb-lb-open { overflow:hidden; }
 .rb-opnieuwmelding { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin:0 0 20px; padding:14px 16px; background:var(--robey-color-gray-1); border-radius:var(--robey-radius-small); font-size:var(--robey-text-14); line-height:1.5; }
 .rb-opnieuwmelding b { display:block; font-weight:600; }
 .rb-opnieuwmelding__dicht { flex-shrink:0; width:32px; height:32px; margin:-6px -6px 0 0; display:inline-flex; align-items:center; justify-content:center; }
-@media (max-width:799px) { .rb-otab td.rb-otab__type { white-space:normal; } }   /* Nieuwe productie past onder 800 px alleen op twee regels (gemeten) */
 .rb-okaart__onder .rb-otab__klein { order:2; flex-basis:100%; margin-top:0; font-size:var(--robey-text-13); color:var(--robey-color-gray-6); }   /* mobiel: op een eigen regel onder status en aantal */
 /* annuleren: dezelfde kaart als Winkelwagen leegmaken, als <dialog> voor de focus en Esc (Dennis, 3 december) */
 .rb-tb--annuleer { font-family:inherit; cursor:pointer; }
@@ -1529,20 +1528,26 @@ body.rb-lb-open { overflow:hidden; }
   .rb-header.is-acc .rb-paneel.rb-acc, .rb-acc .rb-paneel__in { pointer-events:none; }
   .rb-acc .rb-acc__kaart { pointer-events:auto; }
 }
-@media (min-width:900px) { .rb-mc__kaart { width:380px; max-width:none; } }   /* met Nieuwe productie paste de tel er nét naast (Dennis, 3 december) */
-@media (max-width:899px) { .rb-mc__tel { white-space:normal; } }   /* smaller kan de kaart niet breder: het bedrag gaat dan naar een tweede regel */
+@media (min-width:900px) { .rb-mc__kaart { width:380px; max-width:none; } }   /* met Productie paste de tel er nét naast (Dennis, 3 december) */
+/* aantal en bedrag 14 px, even groot als "Winkelwagen": 12 px was lastig te lezen (Dennis, 9 december) */
+.rb-mc__tel { font-size:var(--robey-text-14); white-space:normal; }
+.rb-mc__order .robey-cart-label { white-space:nowrap; }
+.rb-mc__order { min-height:64px; }   /* een lege regel even hoog als een gevulde */
+.rb-mc__order.is-leeg, .rb-mc__order.is-leeg:hover { cursor:default; background:var(--robey-color-white); border-color:var(--robey-color-gray-2); }
+.rb-mc__order[hidden] { display:none; }   /* een lege winkelwagen naast een gevulde staat er niet (Dennis, 9 december) */
+.rb-mc__order.is-leeg > svg { visibility:hidden; }   /* zijn ze allebei leeg, dan staan ze er met "Nog leeg", niets om te openen */
 /* labels in de winkelwagen vol, met witte tekst: lichtgrijs las als uitgeschakeld naast het blauw. Voorraad niet groen: groen is in
    de maatcellen "op voorraad", en Voorraad dekt ook nalevering (Dennis, 7 december). Proef: antraciet in plaats van zwart, zachter
-   naast het lichtblauw van Nieuwe productie (Dennis, 8 december) */
+   naast het lichtblauw van Productie (Dennis, 8 december) */
 .robey-cart-label--stock, .rb-modus[data-modus="voorraad"] { --rb-vr-kleur:#33373A; }
 .robey-cart-label--stock { background:var(--rb-vr-kleur); color:var(--robey-color-white); }
 .robey-cart-label--preorder { background:var(--robey-color-blue-tint); color:var(--rb-np-tekst); }
-/* helemaal rond, als pil: valt meer op dan de 3 px van fase 1. 6 px (naar Shopify's themalabel) geprobeerd; een lichtere letter (500)
-   geprobeerd en teruggezet (Dennis, 8 en 9 december) */
-.robey-cart-label { border-radius:var(--robey-radius-round); }
+/* rondere hoeken dan de 3 px van fase 1, naar Shopify's themalabel. Helemaal rond (pil) geprobeerd en teruggezet: als naam van een regel
+   in de minicart oogde het vreemd; een lichtere letter (500) geprobeerd en teruggezet (Dennis, 8 en 9 december) */
+.robey-cart-label { border-radius:6px; }
 .rb-wagen__kop .robey-cart-label { top:-3px; }   /* 1 px hoger dan fase 1 (-2 en vanaf 768 -3): gemeten stond het midden 0,6 tot 1,6 px onder dat van de hoofdletters (Dennis, 8 december) */
 @media (min-width:768px) { .rb-wagen__kop .robey-cart-label { top:-4px; } }
-/* Nieuwe productie: lichtblauw een tikje donkerder, zodat het op wit staat en dichter bij het zwart van Voorraad komt; tekst 6:1.
+/* Productie: lichtblauw een tikje donkerder, zodat het op wit staat en dichter bij het zwart van Voorraad komt; tekst 6:1.
    IJsblauw, lavendel, Canvas-lavendel, B2C-lila en B2C-mint geprobeerd; mint leek op een gevulde voorraadcel (Dennis, 8 december) */
 .robey-cell--preorder, .robey-dot--preorder, .robey-cart-label--preorder, .rb-modus[data-modus="voorverkoop"] { --robey-color-blue:#0D4AB3; --robey-color-blue-tint:#D6E3F8; --rb-np-tekst:#0B2A5C; }
 /* ordertype: de schakelaar van fase 1 zonder kop en zonder bolletje (het bolletje is de status van een maat). Alleen het getal
@@ -1550,7 +1555,7 @@ body.rb-lb-open { overflow:hidden; }
    tabbladen, één balk met gevulde helften, bolletjes, een witte pil met losse knoppen (Dennis, 8 december) */
 .rb-modus { justify-content:center; }
 .rb-modus:hover { color:var(--robey-color-black); }
-.rb-modus[data-modus] .rb-modus__badge { display:inline-flex; align-items:center; }   /* rond, zoals fase 1 en het label */
+.rb-modus[data-modus] .rb-modus__badge { display:inline-flex; align-items:center; border-radius:6px; }   /* zoals het label */
 .rb-modus[data-modus="voorraad"] .rb-modus__badge { background:var(--rb-vr-kleur); }   /* zoals .robey-cart-label--stock */
 .rb-modus[data-modus="voorverkoop"] .rb-modus__badge { background:var(--robey-color-blue-tint); color:var(--rb-np-tekst); }   /* zoals .robey-cart-label--preorder */
 .rb-modus .rb-modus__stuks { display:none; }
@@ -2307,7 +2312,7 @@ function herbereken() {
     ko.querySelector('.rb-ko__subtotaal').innerHTML = geld(t.b); ko.querySelector('.rb-ko__nakorting').innerHTML = geld(netto); ko.querySelector('.rb-ko__item--nakorting .rb-ko__bespaard').innerHTML = ' (− ' + geld(korting) + ')'; ko.querySelector('.rb-ko__korting').innerHTML = '− ' + geld(korting); ko.querySelector('.rb-ko__totaal').innerHTML = geld(netto);
     w.querySelector('.rb-cart__tools').style.visibility = t.n ? '' : 'hidden';
     ko.hidden = t.n === 0;
-    document.querySelectorAll('.rb-mc__tel[data-modus="' + m + '"]').forEach(function (x) { x.innerHTML = t.n + '&nbsp;stuks, ' + geld(netto).replace(' ', '&nbsp;'); });
+    document.querySelectorAll('.rb-mc__tel[data-modus="' + m + '"]').forEach(function (x) { x.innerHTML = t.n ? t.n + '&nbsp;stuks, ' + geld(netto).replace(' ', '&nbsp;') : 'Nog leeg'; mcLeeg(x.closest('.rb-mc__order'), !t.n); });
   });
   var zichtbaar = function (m) { return !!document.querySelector('.rb-wagen[data-modus="' + m + '"] .rb-wk:not([hidden])'); };
   var leegNu = n === 0 && !zichtbaar('voorraad') && !zichtbaar('voorverkoop');
@@ -2317,7 +2322,8 @@ function herbereken() {
   document.querySelectorAll('.rb-pil__n').forEach(function (x) { x.textContent = n; });
   document.querySelectorAll('.rb-hb-stuks').forEach(function (x) { x.textContent = n + ' stuks in je winkelwagen'; });
   document.querySelectorAll('.rb-hb-bedrag').forEach(function (x) { x.innerHTML = geld(b - b * 0.30) + ', verder bestellen'; });
-  document.querySelectorAll('.rb-mc__sub').forEach(function (x) { x.textContent = beide ? 'Twee winkelwagens, elk apart af te rekenen' : 'Eén winkelwagen'; });
+  document.querySelectorAll('.rb-mc__sub').forEach(function (x) { x.hidden = !beide; });
+  document.querySelectorAll('.rb-mc__order').forEach(function (o) { o.hidden = n > 0 && o.classList.contains('is-leeg'); });
 }
 function wagenKies(m) { document.querySelectorAll('.rb-wagen').forEach(function (w) { w.classList.toggle('is-aan', w.dataset.modus === m); }); }
 document.addEventListener('click', function (e) {
@@ -2336,7 +2342,7 @@ document.addEventListener('click', function (e) {
   if ((t = e.target.closest('[data-wkweg]'))) { e.preventDefault(); var kw = t.closest('.rb-wk'), lgw = document.querySelector('.rb-legen'); t.closest('.rb-acties').classList.remove('is-open'); lgw.dataset.art = kw.dataset.art; lgw.dataset.modus = kw.dataset.modus; lgw.querySelector('.rb-legen__kop').textContent = 'Artikel verwijderen?'; lgw.querySelector('.rb-legen__tekst').innerHTML = 'Alle aantallen van <b>' + kw.querySelector('.rb-wk__artikel').textContent + '</b> in deze winkelwagen gaan op 0.'; lgw.querySelector('[data-legen-ja]').textContent = 'Ja, verwijderen'; lgw.hidden = false; return; }
   if ((t = e.target.closest('[data-inklap]'))) { t.closest('.rb-wk').classList.toggle('is-ingeklapt'); return; }
   if ((t = e.target.closest('[data-wkrij]')) && window.innerWidth < 768 && !e.target.closest('[data-ga]')) { t.parentElement.classList.toggle('is-open'); return; }
-  if ((t = e.target.closest('[data-legen]'))) { e.preventDefault(); var lg = document.querySelector('.rb-legen'), m = t.closest('.rb-wagen').dataset.modus; delete lg.dataset.art; lg.dataset.modus = m; lg.querySelector('.rb-legen__kop').textContent = 'Winkelwagen leegmaken?'; lg.querySelector('.rb-legen__tekst').innerHTML = 'Alle artikelen in <b class="rb-legen__naam"></b> worden verwijderd. De andere winkelwagen blijft staan.'; lg.querySelector('[data-legen-ja]').textContent = 'Ja, leegmaken'; lg.querySelector('.rb-legen__naam').textContent = 'Winkelwagen (' + (m === 'voorraad' ? 'Voorraad' : 'Nieuwe productie') + ')'; lg.hidden = false; return; }
+  if ((t = e.target.closest('[data-legen]'))) { e.preventDefault(); var lg = document.querySelector('.rb-legen'), m = t.closest('.rb-wagen').dataset.modus; delete lg.dataset.art; lg.dataset.modus = m; lg.querySelector('.rb-legen__kop').textContent = 'Winkelwagen leegmaken?'; lg.querySelector('.rb-legen__tekst').innerHTML = 'Alle artikelen in <b class="rb-legen__naam"></b> worden verwijderd. De andere winkelwagen blijft staan.'; lg.querySelector('[data-legen-ja]').textContent = 'Ja, leegmaken'; lg.querySelector('.rb-legen__naam').textContent = 'Winkelwagen (' + (m === 'voorraad' ? 'Voorraad' : 'Productie') + ')'; lg.hidden = false; return; }
   if (e.target.closest('[data-legen-nee]')) { document.querySelector('.rb-legen').hidden = true; return; }
   if (e.target.closest('[data-legen-ja]')) { var lg2 = document.querySelector('.rb-legen'), sel = lg2.dataset.art ? '.rb-wagen[data-modus="' + lg2.dataset.modus + '"] .rb-wk[data-art="' + lg2.dataset.art + '"]' : '.rb-wagen[data-modus="' + lg2.dataset.modus + '"]'; document.querySelectorAll(sel + ' .robey-cell__input').forEach(function (v) { v.value = ''; spiegel(v); }); if (lg2.dataset.art) document.querySelector(sel).hidden = true; lg2.hidden = true; herbereken(); return; }
 });
@@ -2379,20 +2385,20 @@ function celStand(v, w) {
   cel.classList.toggle('is-deels', v.dataset.staat === 'voorraad' && naAantal(v, w) > 0);
 }
 /* nalevering per kleur, onder de maten van die kleur (Dennis, 7 december); zonder "Deze volgen zodra ze binnen zijn" (Dennis, 8 december).
-   Staat een maat op het maximum, dan de weg naar Nieuwe productie erachter (Dennis, 8 december) */
+   Staat een maat op het maximum, dan de weg naar Productie erachter (Dennis, 8 december) */
 function naRegel(cellen, na, n) {
   var p = cellen.querySelector('.rb-mx__na');
   if (!na) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'rb-mx__na'; cellen.appendChild(p); }
   p.innerHTML = '<span class="robey-dot robey-dot--backorder"></span><span><b>' + na + ' van de ' + n + ' stuks in nalevering</b>. De verwachte datum zie je via <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"none\" stroke-width=\"0\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"vertical-align:-1px\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#898989\" stroke=\"none\"/><rect x=\"10.8\" y=\"9.8\" width=\"2.4\" height=\"8\" rx=\"1.2\" fill=\"#ffffff\" stroke=\"none\"/><circle cx=\"12\" cy=\"6.6\" r=\"1.5\" fill=\"#ffffff\" stroke=\"none\"/></svg> bij de maat.'
-    + (cellen.querySelector('.robey-cell.is-max') && cellen.closest('.rb-pdp__boven') && cellen.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="voorverkoop"]') ? ' Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest als nieuwe productie</a>' : '') + '</span>';
+    + (cellen.querySelector('.robey-cell.is-max') && cellen.closest('.rb-pdp__boven') && cellen.closest('.rb-pdp__boven').querySelector('.rb-modus[data-modus="voorverkoop"]') ? ' Meer nodig? <a href="#" data-modus-wissel="voorverkoop">Bestel de rest als productie</a>' : '') + '</span>';
 }
 function minRegel(cellen, n) {
   if (!cellen) return;
   var p = cellen.querySelector('.rb-mx__min');
   if (n === 0 || n >= MINIMUM_VV) { if (p) p.remove(); return; }
   if (!p) { p = document.createElement('p'); p.className = 'rb-mx__min'; cellen.appendChild(p); }
-  var rest = MINIMUM_VV - n; p.innerHTML = '<span class="robey-dot robey-dot--preorder"></span><span><b>Nog ' + rest + ' ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig</b>. Nieuwe productie is vanaf ' + MINIMUM_VV + ' stuks per product.</span>';
+  var rest = MINIMUM_VV - n; p.innerHTML = '<span class="robey-dot robey-dot--preorder"></span><span><b>Nog ' + rest + ' ' + (rest === 1 ? 'stuk' : 'stuks') + ' nodig</b>. Productie is vanaf ' + MINIMUM_VV + ' stuks per product.</span>';
 }
 document.addEventListener('input', function (e) {
   var v = e.target.closest('.robey-cell__input'); if (!v) return;
@@ -2640,6 +2646,12 @@ document.addEventListener('click', function (e) {
   var t = m.parentNode.querySelector('[data-tekst]'); t.classList.toggle('is-kort'); m.textContent = t.classList.contains('is-kort') ? 'Lees meer' : 'Lees minder';
 });
 
+/* minicart: een lege winkelwagen blijft staan met "Nog leeg", maar opent niets (Dennis, 9 december) */
+function mcLeeg(o, leeg) {
+  o.classList.toggle('is-leeg', leeg);
+  if (leeg) { o.setAttribute('aria-disabled', 'true'); o.setAttribute('tabindex', '-1'); } else { o.removeAttribute('aria-disabled'); o.removeAttribute('tabindex'); }
+}
+document.addEventListener('click', function (e) { if (e.target.closest('.rb-mc__order.is-leeg')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 /* ============================================================ clublogin: winkelwagen in stappen, bedrukking per artikel */
 var DRUK_SOORT = {"shirt": {"vb": "0 0 232 120", "paden": ["M36 8 L52 3 C55 13 69 13 72 3 L88 8 L112 30 L100 44 L90 36 L90 114 L34 114 L34 36 L24 44 L12 30 Z", "M144 8 L160 3 C163 8 177 8 180 3 L196 8 L220 30 L208 44 L198 36 L198 114 L142 114 L142 36 L132 44 L120 30 Z"], "pos": {"A": [70, 22, 13, 13], "G": [41, 22, 13, 13], "B": [42, 46, 40, 15], "C": [95, 23, 11, 11], "E": [150, 16, 40, 11], "F": [154, 32, 32, 32], "D": [148, 92, 44, 12]}, "opties": [{"l": "A", "naam": "Clublogo", "groep": "alle", "prijs": 2.5}, {"l": "B", "naam": "Sponsor borst", "groep": "alle", "prijs": null, "tekst": true}, {"l": "C", "naam": "Sponsor mouw", "groep": "alle", "prijs": null, "tekst": true}, {"l": "D", "naam": "Sponsor rug", "groep": "alle", "prijs": null, "tekst": true}, {"l": "E", "naam": "Naam", "groep": "speler", "prijs": 3.5, "veld": "tekst", "mv": "namen"}, {"l": "F", "naam": "Rugnummer", "groep": "speler", "prijs": 3.0, "veld": "nummer", "mv": "rugnummers"}, {"l": "G", "naam": "Nummer borst", "groep": "speler", "prijs": 2.0, "veld": "nummer", "mv": "nummers op de borst"}]}, "top": {"vb": "0 0 240 120", "paden": ["M36 8 L52 3 C55 9 69 9 72 3 L88 8 L104 24 L116 104 L104 106 L90 44 L90 114 L34 114 L34 44 L20 106 L8 104 L20 24 Z", "M152 8 L168 3 C171 7 185 7 188 3 L204 8 L220 24 L232 104 L220 106 L206 44 L206 114 L150 114 L150 44 L136 106 L124 104 L136 24 Z", "M62 9 L62 114"], "pos": {"A": [70, 24, 13, 13], "G": [41, 24, 13, 13], "C": [91, 32, 11, 11], "E": [158, 16, 40, 11], "D": [158, 40, 40, 14]}, "opties": [{"l": "A", "naam": "Clublogo", "groep": "alle", "prijs": 2.5}, {"l": "D", "naam": "Sponsor rug", "groep": "alle", "prijs": null, "tekst": true}, {"l": "G", "naam": "Initialen", "groep": "speler", "prijs": 2.5, "veld": "tekst", "mv": "initialen"}]}, "broek": {"vb": "0 0 240 120", "paden": ["M30 6 L94 6 L104 112 L70 112 L62 40 L54 112 L20 112 Z", "M146 6 L210 6 L220 112 L186 112 L178 40 L170 112 L136 112 Z"], "pos": {"A": [76, 24, 13, 13], "B": [35, 24, 13, 13]}, "opties": [{"l": "A", "naam": "Clublogo", "groep": "alle", "prijs": 2.5}, {"l": "B", "naam": "Initialen", "groep": "speler", "prijs": 2.5, "veld": "tekst", "mv": "initialen"}]}, "tas": {"vb": "0 0 232 112", "paden": ["M58 30 C58 4 118 4 118 30", "M12 44 C12 34 20 30 30 30 L146 30 C156 30 164 34 164 44 L164 104 L12 104 Z", "M184 44 C184 34 192 30 202 30 C212 30 220 34 220 44 L220 104 L184 104 Z"], "pos": {"A": [58, 56, 60, 16], "B": [189, 60, 26, 11]}, "opties": [{"l": "A", "naam": "Clublogo", "groep": "alle", "prijs": 2.5}, {"l": "B", "naam": "Naam", "groep": "speler", "prijs": 3.5, "veld": "tekst", "mv": "namen"}]}, "short": {"vb": "0 0 240 112", "paden": ["M14 8 L110 8 L116 104 L70 108 L62 52 L54 108 L8 104 Z", "M130 8 L226 8 L232 104 L186 108 L178 52 L170 108 L124 104 Z"], "pos": {"A": [89, 76, 13, 13], "B": [22, 76, 13, 13]}, "opties": [{"l": "A", "naam": "Clublogo", "groep": "alle", "prijs": 2.5}, {"l": "B", "naam": "Nummer", "groep": "speler", "prijs": 2.0, "veld": "nummer", "mv": "nummers"}]}}, DRUK_ARTIKEL = {"RS1016": {"soort": "shirt", "opties": ["A", "B", "C", "D", "E", "F", "G"]}, "RS1030": {"soort": "shirt", "opties": ["A", "B", "C", "D", "E", "F", "G"]}, "RS1018": {"soort": "shirt", "opties": ["A", "B", "C", "D", "E", "F", "G"]}, "CM78500": {"soort": "shirt", "opties": ["E", "F", "G"]}, "CM78508": {"soort": "shirt", "opties": ["E", "F", "G"]}, "RS2008": {"soort": "short", "opties": ["A", "B"]}, "RS2030": {"soort": "short", "opties": ["A", "B"]}, "RS3007": {"soort": "top", "opties": ["A", "C", "D", "E", "G"]}, "RS3030": {"soort": "top", "opties": ["A", "C", "D", "E", "G"]}, "RS4529": {"soort": "top", "opties": ["A", "C", "D", "E", "G"]}, "RS2511": {"soort": "broek", "opties": ["A", "B"]}, "RS2530": {"soort": "broek", "opties": ["A", "B"]}, "RS8009": {"soort": "tas", "opties": ["A", "B"]}, "RS8011": {"soort": "tas", "opties": ["A", "B"]}}, RETAILER = "Voetbalshop Amersfoort", DRUK = {}, SP = null, CM_WEKEN = "12 tot 14 weken", CM_OP_BESTELLING = true, ZELFDE_ALS_WAGEN = false;
 /* twee modellen, te wisselen in de keuzebalk: 'letters' (per plek een keuzelijst) en 'opties' (vaste opties per artikel) */
@@ -2820,7 +2832,7 @@ function drukKaart(w, e) {
 }
 /* hetzelfde artikel en dezelfde kleur in de andere winkelwagen (voorraad of voorverkoop): de plekken en sponsornamen overnemen.
    Namen en nummers niet, want dat zijn andere stuks; elke bestelling blijft op zichzelf staan (Dennis, 3 december) */
-var WAGENNAAM = { voorraad: 'Voorraad', voorverkoop: 'Nieuwe productie' };
+var WAGENNAAM = { voorraad: 'Voorraad', voorverkoop: 'Productie' };
 function zelfdeWagen(w, art, st) {
   if (!ZELFDE_ALS_WAGEN) return '';
   var andere = w.dataset.modus === 'voorraad' ? 'voorverkoop' : 'voorraad', b = DRUK[andere + '|' + art], ow = document.querySelector('.rb-wagen[data-modus="' + andere + '"]');
