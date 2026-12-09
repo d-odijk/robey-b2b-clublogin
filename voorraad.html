@@ -1537,8 +1537,11 @@ body.rb-lb-open { overflow:hidden; }
 .robey-cart-label--stock, .rb-modus[data-modus="voorraad"] { --rb-vr-kleur:#33373A; }
 .robey-cart-label--stock { background:var(--rb-vr-kleur); color:var(--robey-color-white); }
 .robey-cart-label--preorder { background:var(--robey-color-blue-tint); color:var(--rb-np-tekst); }
-/* rondere hoeken, naar Shopify's themalabel; een lichtere letter (500) geprobeerd en teruggezet (Dennis, 8 december) */
-.robey-cart-label { border-radius:6px; }
+/* helemaal rond, als pil: valt meer op dan de 3 px van fase 1. 6 px (naar Shopify's themalabel) geprobeerd; een lichtere letter (500)
+   geprobeerd en teruggezet (Dennis, 8 en 9 december) */
+.robey-cart-label { border-radius:var(--robey-radius-round); }
+.rb-wagen__kop .robey-cart-label { top:-3px; }   /* 1 px hoger dan fase 1 (-2 en vanaf 768 -3): gemeten stond het midden 0,6 tot 1,6 px onder dat van de hoofdletters (Dennis, 8 december) */
+@media (min-width:768px) { .rb-wagen__kop .robey-cart-label { top:-4px; } }
 /* Nieuwe productie: lichtblauw een tikje donkerder, zodat het op wit staat en dichter bij het zwart van Voorraad komt; tekst 6:1.
    IJsblauw, lavendel, Canvas-lavendel, B2C-lila en B2C-mint geprobeerd; mint leek op een gevulde voorraadcel (Dennis, 8 december) */
 .robey-cell--preorder, .robey-dot--preorder, .robey-cart-label--preorder, .rb-modus[data-modus="voorverkoop"] { --robey-color-blue:#0D4AB3; --robey-color-blue-tint:#D6E3F8; --rb-np-tekst:#0B2A5C; }
@@ -1547,7 +1550,7 @@ body.rb-lb-open { overflow:hidden; }
    tabbladen, één balk met gevulde helften, bolletjes, een witte pil met losse knoppen (Dennis, 8 december) */
 .rb-modus { justify-content:center; }
 .rb-modus:hover { color:var(--robey-color-black); }
-.rb-modus[data-modus] .rb-modus__badge { display:inline-flex; align-items:center; border-radius:6px; }
+.rb-modus[data-modus] .rb-modus__badge { display:inline-flex; align-items:center; }   /* rond, zoals fase 1 en het label */
 .rb-modus[data-modus="voorraad"] .rb-modus__badge { background:var(--rb-vr-kleur); }   /* zoals .robey-cart-label--stock */
 .rb-modus[data-modus="voorverkoop"] .rb-modus__badge { background:var(--robey-color-blue-tint); color:var(--rb-np-tekst); }   /* zoals .robey-cart-label--preorder */
 .rb-modus .rb-modus__stuks { display:none; }
