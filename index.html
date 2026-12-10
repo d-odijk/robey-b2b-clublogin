@@ -1599,21 +1599,15 @@ header .rb-pil--goud { position:relative; width:44px; padding:0; justify-content
 header .rb-pil--goud .rb-pil__tel { position:absolute; top:3px; left:calc(50% + 6px); display:flex; align-items:center; justify-content:center; height:18px; min-width:18px; padding:0 5px; border-radius:9px; background:var(--robey-color-gold); color:var(--robey-color-white); font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1; box-shadow:0 0 0 2px var(--robey-color-white); }
 header .rb-pil--goud:hover .rb-pil__tel, header.is-mc .rb-pil--goud .rb-pil__tel { box-shadow:0 0 0 2px var(--robey-color-gray-1); }
 @media (max-width:767px) { header .rb-pil--goud { margin-right:14px; } }   /* het badge steekt rechts uit; niet tegen het menu-icoon */
-/* keuze in de prototypebalk (data-voorraadlabel): Voorraad groen, vol of licht zoals Productie, om te vergelijken met antraciet (Dennis, 9 december) */
-[data-voorraadlabel="groen"] .robey-cart-label--stock, [data-voorraadlabel^="zonder"] .robey-cart-label--stock { background:var(--robey-color-green-tint); color:#103A24; }   /* de tint van de invulcellen met donkergroene tekst, zoals Productie lichtblauw met donkerblauw (Dennis, 9 december); #14432A (9,4:1) las zachter dan Productie (10,8), nu 10,6 (10 december) */
-[data-voorraadlabel="lichtgroen"] .robey-cart-label--stock { background:#E4FDE1; color:var(--robey-color-black); }   /* de tinten van fase 1, zwarte tekst */
-[data-voorraadlabel="lichtgroen"] .robey-cart-label--preorder { background:#E3ECFB; color:var(--robey-color-black); }   /* zoals .robey-cart-label--preorder */
-/* beide labels voller, omdat de tinten op wit wegvielen (1,2 en 1,3:1) en het paar zacht oogde (Dennis en collega's, 10 december) */
-[data-voorraadlabel="middentint"] .robey-cart-label--stock { background:#A6DDB5; color:#0B2E18; }   /* 9,6:1, op wit 1,5:1 */
-[data-voorraadlabel="middentint"] .robey-cart-label--preorder { background:#ADC6F2; color:#0A2257; }   /* 8,8:1, op wit 1,7:1 */
-[data-voorraadlabel="vol"] .robey-cart-label--stock { background:#1E7B3C; color:var(--robey-color-white); }   /* 5,3:1, dicht bij het bolletje #379552 */
-[data-voorraadlabel="vol"] .robey-cart-label--preorder { background:#2563C7; color:var(--robey-color-white); }   /* 5,7:1, even zwaar als het groen */
-[data-voorraadlabel="antraciet"] .rb-mc__na, [data-voorraadlabel^="zonder"] .rb-mc__na { display:none; }   /* de naleveringsregel hoort bij een groen label; antraciet of geen kleur zegt niet dat alles klaarligt (Dennis, 10 december) */
+/* keuze in de prototypebalk (data-voorraadlabel): zonder kleur op één regel, Voorraad groen of antraciet; middentint, vol met witte tekst,
+   licht zoals fase 1 en zonder kleur in twee regels vergeleken en uit de balk gehaald (Dennis, 10 december) */
+[data-voorraadlabel="groen"] .robey-cart-label--stock, [data-voorraadlabel="zonder-regel"] .robey-cart-label--stock { background:var(--robey-color-green-tint); color:#103A24; }   /* de tint van de invulcellen met donkergroene tekst, zoals Productie lichtblauw met donkerblauw (Dennis, 9 december); #14432A (9,4:1) las zachter dan Productie (10,8), nu 10,6 (10 december) */
+[data-voorraadlabel="antraciet"] .rb-mc__na, [data-voorraadlabel="zonder-regel"] .rb-mc__na { display:none; }   /* de naleveringsregel hoort bij een groen label; antraciet of geen kleur zegt niet dat alles klaarligt (Dennis, 10 december) */
 .rb-mc__soort { display:none; }
 /* zonder kleur in de minicart: de soort als naam zonder label. In de kop van de winkelwagen wel het lichte label, in de tinten
    van de maatcellen; eerst beide antraciet (Dennis, 10 december) */
-[data-voorraadlabel^="zonder"] .rb-mc__ww, [data-voorraadlabel^="zonder"] .rb-mc__order .robey-cart-label { display:none; }
-[data-voorraadlabel^="zonder"] .rb-mc__soort { display:inline; }
+[data-voorraadlabel="zonder-regel"] .rb-mc__ww, [data-voorraadlabel="zonder-regel"] .rb-mc__order .robey-cart-label { display:none; }
+[data-voorraadlabel="zonder-regel"] .rb-mc__soort { display:inline; }
 /* zonder kleur, één regel: de naam los links, aantal en bedrag samen rechts, zonder komma. Het bedrag vet in een vaste breedte,
    zodat de aantallen in beide rijen op hetzelfde punt eindigen; eerst het aantal direct na de naam, links en in het midden uitgelijnd geprobeerd (Dennis, 10 december) */
 [data-voorraadlabel="zonder-regel"] .rb-mc__tekst { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; }
