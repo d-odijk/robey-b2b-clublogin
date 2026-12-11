@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-stappen="tekst" data-saldo="beurs" data-korting="nakorting" data-voorraadlabel="zonder-regel" data-clublogo="robey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<!doctype html><html lang="nl" data-stappen="tekst" data-saldo="beurs" data-korting="nakorting" data-voorraadlabel="zonder-regel" data-mcteller="teller" data-clublogo="robey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Robey B2B clublogin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
@@ -1584,7 +1584,7 @@ html:root { --robey-color-green:#379552; --robey-color-green-tint:#DBF0E1; --rob
 .rb-pil--goud svg { stroke:currentColor; }   /* de iconen hebben een vaste witte lijn */
 .robey-button--gold { background:var(--robey-color-black); }
 .robey-button--gold:hover { background:#3A3A3A; }
-/* kop: saldo en Account zonder rand, de winkelwagen als icoon met het aantal in een goud rondje. Gekozen uit randen, een kader om de winkelwagen
+/* kop: saldo en Account zonder rand, de winkelwagen als icoon met het aantal in een goud rondje (met de teller in de minicart zwart, zie data-mcteller). Gekozen uit randen, een kader om de winkelwagen
    en een zwart badge; zwart las als het donkere Voorraad-label (Dennis, 9 december) */
 .rb-breedte { display:none; }   /* breedtemeter weg voor de test met collega's; S opent de schermenbalk nog (Dennis, 10 december) */
 header .rb-pil { border-color:transparent; background:transparent; }
@@ -1616,6 +1616,13 @@ header .rb-pil--goud:hover .rb-pil__tel, header.is-mc .rb-pil--goud .rb-pil__tel
 [data-voorraadlabel="zonder-regel"] .rb-mc__komma { display:none; }
 [data-voorraadlabel="zonder-regel"] .rb-mc__prijs { min-width:5.5em; margin-left:auto; text-align:right; font-weight:700; color:var(--robey-color-black); }
 [data-voorraadlabel="zonder-regel"] .rb-mc__order { min-height:56px; }
+/* keuze in de prototypebalk (data-mcteller): het aantal in de minicart als teller, zoals op de productpagina; "stuks" alleen voor schermlezers. De badge in de kop
+   dan zwart met dezelfde hoeken (wit op goud haalt 3,3:1) (Dennis, 11 december) */
+[data-mcteller="teller"] .rb-mc__stuks { display:inline-flex; align-items:center; align-self:center; padding:4px 7px; border-radius:6px; background:#33373A; color:var(--robey-color-white); font-size:var(--robey-text-11); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+[data-mcteller="teller"] .rb-mc__woord { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+[data-mcteller="teller"] .rb-mc__komma { display:none; }   /* een komma achter een teller oogde los */
+[data-mcteller="teller"]:not([data-voorraadlabel="zonder-regel"]) .rb-mc__stuks { margin-right:6px; }
+[data-mcteller="teller"] header .rb-pil--goud .rb-pil__tel { border-radius:6px; background:var(--robey-color-black); }
 .rb-modus .rb-modus__stuks { display:none; }
 @media (max-width:767px) { .rb-modus { gap:6px; height:44px; padding:0 8px; } }   /* tikvlak 44 px */
 .rb-mx__min, .rb-mx__na { margin-top:6px; }   /* samen met de gap 12 px onder de laatste maatcellen (Dennis, 3 december) */
@@ -2370,7 +2377,7 @@ function herbereken() {
     ko.querySelector('.rb-ko__subtotaal').innerHTML = geld(t.b); ko.querySelector('.rb-ko__nakorting').innerHTML = geld(netto); ko.querySelector('.rb-ko__item--nakorting .rb-ko__bespaard').innerHTML = ' (− ' + geld(korting) + ')'; ko.querySelector('.rb-ko__korting').innerHTML = '− ' + geld(korting); ko.querySelector('.rb-ko__totaal').innerHTML = geld(netto);
     w.querySelector('.rb-cart__tools').style.visibility = t.n ? '' : 'hidden';
     ko.hidden = t.n === 0;
-    document.querySelectorAll('.rb-mc__tel[data-modus="' + m + '"]').forEach(function (x) { x.innerHTML = t.n ? '<span class="rb-mc__stuks">' + t.n + '&nbsp;stuks</span><span class="rb-mc__komma">, </span><span class="rb-mc__prijs">' + geld(netto).replace(' ', '&nbsp;') + '</span>' : 'Nog leeg'; mcLeeg(x.closest('.rb-mc__order'), !t.n);
+    document.querySelectorAll('.rb-mc__tel[data-modus="' + m + '"]').forEach(function (x) { x.innerHTML = t.n ? '<span class="rb-mc__stuks">' + t.n + '<span class="rb-mc__woord">&nbsp;stuks</span></span><span class="rb-mc__komma">, </span><span class="rb-mc__prijs">' + geld(netto).replace(' ', '&nbsp;') + '</span>' : 'Nog leeg'; mcLeeg(x.closest('.rb-mc__order'), !t.n);
       var na = x.parentElement.querySelector('.rb-mc__na'); if (na) { na.hidden = !t.na; na.querySelector('.rb-mc__natekst').textContent = t.na + ' in nalevering'; } });
   });
   var zichtbaar = function (m) { return !!document.querySelector('.rb-wagen[data-modus="' + m + '"] .rb-wk:not([hidden])'); };
@@ -2982,6 +2989,12 @@ document.addEventListener('click', function (e) {
   e.preventDefault();
   document.documentElement.setAttribute('data-voorraadlabel', t.dataset.voorraadlabelvorm);
   document.querySelectorAll('[data-voorraadlabelvorm]').forEach(function (b) { b.classList.toggle('is-aan', b === t); });
+});
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-mctellervorm]'); if (!t) return;
+  e.preventDefault();
+  document.documentElement.setAttribute('data-mcteller', t.dataset.mctellervorm);
+  document.querySelectorAll('[data-mctellervorm]').forEach(function (b) { b.classList.toggle('is-aan', b === t); });
 });
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-stappenvorm]'); if (!t) return;
