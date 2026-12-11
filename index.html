@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl" data-stappen="tekst" data-saldo="beurs" data-korting="nakorting" data-voorraadlabel="zonder-regel" data-mcteller="teller" data-wagenaantal="teller" data-clublogo="robey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<!doctype html><html lang="nl" data-stappen="tekst" data-saldo="beurs" data-korting="nakorting" data-voorraadlabel="zonder-regel" data-mcteller="teller" data-wagenaantal="titel" data-clublogo="robey"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Robey B2B clublogin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
@@ -1577,6 +1577,7 @@ html:root { --robey-color-green:#379552; --robey-color-green-tint:#DBF0E1; --rob
 /* vorm 'teller': het aantal in de teller van minicart en productpagina, links van het label (data-wagenaantal) */
 .rb-aantal-teller { display:none; }
 [data-wagenaantal="teller"] .rb-aantal { display:none; }
+.rb-aantal__haak { white-space:nowrap; font-variant-numeric:tabular-nums; }   /* (1250) gaat als geheel naar de volgende regel; vaste cijferbreedte, zodat label en wisselknop niet verspringen bij elke +1 */
 [data-wagenaantal="teller"] .rb-aantal-teller { display:inline-flex; align-items:center; position:relative; top:-3px; margin-right:-6px; height:26px; padding:0 9px; border-radius:6px; background:#33373A; color:var(--robey-color-white); font-family:var(--robey-font-text); font-size:var(--robey-text-12); font-weight:600; line-height:1; letter-spacing:0; font-variant-numeric:tabular-nums; }   /* even hoog als het label; 12 px, want cijfers op 13 px oogden groter dan de kleine letters van het label (Dennis, 11 december); hoger dan in minicart en productpagina (Dennis, 11 december); 6 px van het label */
 @media (min-width:768px) { [data-wagenaantal="teller"] .rb-aantal-teller { top:-4px; margin-right:-8px; } }
 .rb-wissel { display:inline-flex; }   /* onder 768 op een eigen regel onder de titel, gelijk met de linkerrand */
@@ -2390,7 +2391,7 @@ function herbereken() {
     ko.querySelector('.rb-ko__stuks').textContent = t.n;
     ko.querySelector('.rb-ko__subtotaal').innerHTML = geld(t.b); ko.querySelector('.rb-ko__nakorting').innerHTML = geld(netto); ko.querySelector('.rb-ko__item--nakorting .rb-ko__bespaard').innerHTML = ' (− ' + geld(korting) + ')'; ko.querySelector('.rb-ko__korting').innerHTML = '− ' + geld(korting); ko.querySelector('.rb-ko__totaal').innerHTML = geld(netto);
     w.querySelector('.rb-cart__tools').style.visibility = t.n ? '' : 'hidden';
-    w.querySelectorAll('.rb-aantal').forEach(function (x) { x.textContent = t.n ? ' (' + t.n + ')' : ''; });
+    w.querySelectorAll('.rb-aantal').forEach(function (x) { x.innerHTML = t.n ? ' <span class="rb-aantal__haak">(' + t.n + '<span class="rb-sr">&nbsp;stuks</span>)</span>' : ''; });
     w.querySelectorAll('.rb-aantal-teller').forEach(function (x) { x.hidden = !t.n; x.innerHTML = t.n + '<span class="rb-sr">&nbsp;stuks</span>'; });
     ko.hidden = t.n === 0;
     document.querySelectorAll('.rb-mc__tel[data-modus="' + m + '"]').forEach(function (x) { x.innerHTML = t.n ? '<span class="rb-mc__stuks">' + t.n + '<span class="rb-mc__woord">&nbsp;stuks</span></span><span class="rb-mc__komma">, </span><span class="rb-mc__prijs">' + geld(netto).replace(' ', '&nbsp;') + '</span>' : 'Nog leeg'; mcLeeg(x.closest('.rb-mc__order'), !t.n);
