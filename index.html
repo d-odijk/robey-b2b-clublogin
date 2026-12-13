@@ -1463,6 +1463,7 @@ body.rb-lb-open { overflow:hidden; }
 #rb-conceptorders .rb-opnieuwmelding { margin-top:4px; }
 .rb-dlg__sluit { position:absolute; top:8px; right:8px; width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border:0; background:none; cursor:pointer; color:var(--robey-color-black); }
 .rb-bewaar .rb-legen__kop, .rb-cterug .rb-legen__kop { padding-right:36px; }
+.rb-bewaar .rb-legen__kop { margin-bottom:16px; }   /* zonder uitlegregel: bewaren brengt je al naar Conceptorders (Dennis, 13 december) */
 .rb-bewaar__keuze { border:0; margin:0 0 18px; padding:0; display:grid; gap:4px; }
 .rb-bewaar__optie { position:relative; display:flex; align-items:center; gap:10px; min-height:40px; font-size:var(--robey-text-14); cursor:pointer; }
 .rb-bewaar__optie input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
@@ -1476,6 +1477,8 @@ body.rb-lb-open { overflow:hidden; }
 .rb-bewaar__naam { width:100%; height:44px; padding:0 12px; border:1px solid var(--robey-color-gray-3); border-radius:var(--robey-radius-small); font:inherit; font-size:16px; }   /* 16 px: iOS zoomt anders in */
 .rb-bewaar__naam:focus { outline:2px solid var(--robey-color-black); outline-offset:1px; border-color:var(--robey-color-black); }
 .rb-bewaar__vink { margin-bottom:14px; }
+select.rb-bewaar__naam { appearance:none; padding-right:36px; background:var(--robey-color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 14px no-repeat; color:var(--robey-color-black); cursor:pointer; }
+.rb-bewaar__optie:has(input:disabled) { color:var(--robey-color-gray-5); cursor:default; }   /* geen concept om te overschrijven */
 /* bestelpagina en conceptorder: zwarte hoofdknop en Acties (Dennis, 11 december) */
 .rb-order__knoppen .rb-tb--hoofd { font-family:inherit; cursor:pointer; background:var(--robey-color-black); border-color:var(--robey-color-black); color:var(--robey-color-white); font-weight:600; }
 .rb-order__knoppen .rb-tb--hoofd:hover { background:#33373A; border-color:#33373A; }
@@ -1846,6 +1849,7 @@ html { scrollbar-gutter:stable; }   /* vaste ruimte voor de scrollbalk: een kort
   [data-kostijl="v2"] .rb-wagen .rb-ko, [data-kostijl="v2"] .rb-wagen .rb-ko__eind { justify-content:flex-start; align-items:stretch; column-gap:24px; }
   [data-kostijl="v2"] .rb-wagen .rb-ko__item { flex-direction:column; justify-content:space-between; align-items:flex-start; gap:2px; line-height:1.3; margin:0 auto; padding:0; border:0; }
   [data-kostijl="v2"] .rb-wagen .rb-ko__item:first-child { margin-left:0; }
+  [data-kostijl="v2"][data-kolabel="subtotaal"] .rb-wagen .rb-ko__item--sub { margin-left:0; }   /* de eerste zichtbare kolom: Totaal aantal staat ervoor maar is verborgen, dus op de lijn van het logo (Dennis, 13 december) */
   [data-kostijl="v2"] .rb-wagen .rb-ko__lbl { font-size:var(--robey-text-13); font-weight:400; color:var(--robey-color-gray-6); white-space:nowrap; }
   [data-kostijl="v2"] .rb-wagen .rb-ko__val { font-size:var(--robey-text-18); font-weight:600; letter-spacing:normal; font-variant-numeric:tabular-nums; }
   [data-kostijl="v2"] .rb-wagen .rb-ko__item--totaal { order:2; margin:0 0 0 auto; padding:0; border:0; }
@@ -2524,7 +2528,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
   </section>
   
 </div>
-<div class="rb-legen" hidden><div class="rb-legen__achter" data-legen-nee></div><div class="rb-legen__kaart"><div class="rb-legen__kop">Winkelwagen leegmaken?</div><p class="rb-legen__tekst">Alle artikelen in <b class="rb-legen__naam">Winkelwagen (Voorraad)</b> worden verwijderd. De andere winkelwagen blijft staan.</p><div class="rb-legen__knoppen"><button type="button" class="robey-button robey-button--outline" data-legen-nee>Annuleren</button><button type="button" class="robey-button rb-legen__ja" data-legen-ja>Ja, leegmaken</button></div></div></div><div class="rb-spelers" hidden><div class="rb-spelers__achter" data-spelers-dicht></div><div class="rb-spelers__kaart" role="dialog" aria-modal="true" aria-labelledby="rb-spelers-kop"><div class="rb-spelers__kop"><div><h2 id="rb-spelers-kop">Namen en nummers</h2><p class="rb-spelers__sub"></p><p class="rb-spelers__uitleg"></p></div><button type="button" class="rb-spelers__sluit" data-spelers-dicht aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="rb-spelers__tabel"></div><div class="rb-spelers__voet"><span class="rb-spelers__tel"></span><button type="button" class="robey-button robey-button--black" data-spelers-dicht>Klaar</button></div><div class="rb-spelers__vraag" role="alert" hidden><p class="rb-spelers__vraagtekst"></p><div class="rb-spelers__vraagknoppen"><button type="button" class="robey-button robey-button--outline" data-spelers-invullen>Invullen</button><button type="button" class="robey-button robey-button--black" data-spelers-zo>Zo laten</button></div></div></div></div><dialog class="rb-bevestig rb-bewaar" aria-labelledby="rb-bewaar-kop" data-voorraad=""><form class="rb-legen__kaart" novalidate><button type="button" class="rb-dlg__sluit" data-bewaar-nee aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="rb-legen__kop" id="rb-bewaar-kop">Bewaren als conceptorder</div><p class="rb-legen__tekst">Je vindt hem daarna bij Conceptorders.</p><fieldset class="rb-bewaar__keuze" hidden><legend class="rb-sr">Hoe wil je bewaren?</legend><label class="rb-bewaar__optie"><input type="radio" name="rb-bewaar" value="bijwerken" checked><span class="rb-rond"></span><span><b class="rb-bewaar__bron"></b> bijwerken</span></label><label class="rb-bewaar__optie"><input type="radio" name="rb-bewaar" value="nieuw"><span class="rb-rond"></span><span>Bewaren als nieuw concept</span></label></fieldset><label class="rb-bewaar__veld"><span class="rb-bewaar__lbl">Naam</span><input type="text" class="rb-bewaar__naam" placeholder="Bijv. JO13 thuistenue" maxlength="60" autocomplete="off" enterkeyhint="done"></label><label class="rb-bewaar__optie rb-bewaar__vink"><input type="checkbox" class="rb-bewaar__legen" checked><span class="rb-vink"></span><span>Winkelwagen daarna legen</span></label><div class="rb-legen__knoppen"><button type="button" class="robey-button robey-button--outline" data-bewaar-nee>Annuleren</button><button type="submit" class="robey-button robey-button--black">Bewaren</button></div></form></dialog></main>
+<div class="rb-legen" hidden><div class="rb-legen__achter" data-legen-nee></div><div class="rb-legen__kaart"><div class="rb-legen__kop">Winkelwagen leegmaken?</div><p class="rb-legen__tekst">Alle artikelen in <b class="rb-legen__naam">Winkelwagen (Voorraad)</b> worden verwijderd. De andere winkelwagen blijft staan.</p><div class="rb-legen__knoppen"><button type="button" class="robey-button robey-button--outline" data-legen-nee>Annuleren</button><button type="button" class="robey-button rb-legen__ja" data-legen-ja>Ja, leegmaken</button></div></div></div><div class="rb-spelers" hidden><div class="rb-spelers__achter" data-spelers-dicht></div><div class="rb-spelers__kaart" role="dialog" aria-modal="true" aria-labelledby="rb-spelers-kop"><div class="rb-spelers__kop"><div><h2 id="rb-spelers-kop">Namen en nummers</h2><p class="rb-spelers__sub"></p><p class="rb-spelers__uitleg"></p></div><button type="button" class="rb-spelers__sluit" data-spelers-dicht aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="rb-spelers__tabel"></div><div class="rb-spelers__voet"><span class="rb-spelers__tel"></span><button type="button" class="robey-button robey-button--black" data-spelers-dicht>Klaar</button></div><div class="rb-spelers__vraag" role="alert" hidden><p class="rb-spelers__vraagtekst"></p><div class="rb-spelers__vraagknoppen"><button type="button" class="robey-button robey-button--outline" data-spelers-invullen>Invullen</button><button type="button" class="robey-button robey-button--black" data-spelers-zo>Zo laten</button></div></div></div></div><dialog class="rb-bevestig rb-bewaar" aria-labelledby="rb-bewaar-kop" data-voorraad=""><form class="rb-legen__kaart" novalidate><button type="button" class="rb-dlg__sluit" data-bewaar-nee aria-label="Sluiten"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="rb-legen__kop" id="rb-bewaar-kop">Bewaren als conceptorder</div><fieldset class="rb-bewaar__keuze"><legend class="rb-sr">Hoe wil je bewaren?</legend><label class="rb-bewaar__optie"><input type="radio" name="rb-bewaar" value="nieuw" checked><span class="rb-rond"></span><span>Bewaar als nieuwe conceptorder</span></label><label class="rb-bewaar__optie"><input type="radio" name="rb-bewaar" value="bijwerken"><span class="rb-rond"></span><span>Bestaande conceptorder overschrijven</span></label></fieldset><label class="rb-bewaar__veld rb-bewaar__nieuw"><span class="rb-bewaar__lbl">Naam</span><input type="text" class="rb-bewaar__naam" placeholder="Bijv. JO13 thuistenue" maxlength="60" autocomplete="off" enterkeyhint="done"></label><label class="rb-bewaar__veld rb-bewaar__bestaand" hidden><span class="rb-bewaar__lbl">Conceptorder</span><select class="rb-bewaar__naam rb-bewaar__kies"></select></label><label class="rb-bewaar__optie rb-bewaar__vink"><input type="checkbox" class="rb-bewaar__legen" checked><span class="rb-vink"></span><span>Winkelwagen daarna legen</span></label><div class="rb-legen__knoppen"><button type="button" class="robey-button robey-button--outline" data-bewaar-nee>Annuleren</button><button type="submit" class="robey-button robey-button--black">Bewaren</button></div></form></dialog></main>
 <main class="rb-scherm" id="rb-zoek"><div class="rb-wrap rb-pagina">
   <div class="rb-kruimel"><a href="#" data-ga="home">Home</a> <span class="rb-kruimel__sep">/</span> <span class="rb-kruimel__hier">Zoeken</span></div>
   <div class="rb-pagkop">
@@ -3339,7 +3343,7 @@ function conceptRegels(naam, stuks, bedrag, datum, modus) {   /* bijwerken of bo
   });
 }
 var bewaar = document.querySelector('.rb-bewaar');
-function bewaarKeuze() { var nieuw = !bewaar.dataset.bron || bewaar.querySelector('[name="rb-bewaar"]:checked').value === 'nieuw'; bewaar.querySelector('.rb-bewaar__veld').hidden = !nieuw; }
+function bewaarKeuze() { var nieuw = bewaar.querySelector('[name="rb-bewaar"]:checked').value === 'nieuw'; bewaar.querySelector('.rb-bewaar__nieuw').hidden = !nieuw; bewaar.querySelector('.rb-bewaar__bestaand').hidden = nieuw; }
 document.addEventListener('click', function (e) {
   var ak = e.target.closest('.rb-wagenacties [data-acties]');   /* een lege winkelwagen kun je niet bewaren */
   if (ak) { var lg = !(parseInt(ak.closest('.rb-wagen').querySelector('.rb-ko__stuks').textContent, 10) || 0); ak.parentElement.querySelector('[data-concept]').setAttribute('aria-disabled', lg); }
@@ -3348,9 +3352,12 @@ document.addEventListener('click', function (e) {
   if (t) {
     e.preventDefault(); t.closest('.rb-acties').classList.remove('is-open');
     var m = t.closest('.rb-wagen').dataset.modus, bron = conceptBron[m] || '';
-    bewaar.dataset.modus = m; bewaar.dataset.bron = bron;
-    bewaar.querySelector('.rb-bewaar__keuze').hidden = !bron; bewaar.querySelector('.rb-bewaar__bron').textContent = bron;
-    bewaar.querySelector('[value="bijwerken"]').checked = true; bewaar.querySelector('.rb-bewaar__naam').value = ''; bewaar.querySelector('.rb-bewaar__legen').checked = true;
+    /* te overschrijven: concepten van hetzelfde ordertype; komt de winkelwagen uit een eigen concept, dan staat dat klaar */
+    var kies = bewaar.querySelector('.rb-bewaar__kies'), namen = Object.keys(CONCEPTEN).filter(function (n) { return CONCEPTEN[n].modus === m; });
+    kies.innerHTML = namen.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join(''); if (bron) kies.value = bron;
+    bewaar.dataset.modus = m; bewaar.querySelector('[value="bijwerken"]').disabled = !namen.length;
+    bewaar.querySelector(bron ? '[value="bijwerken"]' : '[value="nieuw"]').checked = true;
+    bewaar.querySelector('.rb-bewaar__naam').value = ''; bewaar.querySelector('.rb-bewaar__legen').checked = true;
     bewaarKeuze(); bewaar.showModal(); (bron ? bewaar.querySelector('[value="bijwerken"]') : bewaar.querySelector('.rb-bewaar__naam')).focus();
     return;
   }
@@ -3378,8 +3385,9 @@ document.addEventListener('click', function (e) {
 bewaar.addEventListener('change', bewaarKeuze);
 bewaar.querySelector('form').addEventListener('submit', function (e) {
   e.preventDefault();
-  var m = bewaar.dataset.modus, w = document.querySelector('.rb-wagen[data-modus="' + m + '"]'), bijwerken = bewaar.dataset.bron && bewaar.querySelector('[name="rb-bewaar"]:checked').value === 'bijwerken';
-  var naam = bijwerken ? bewaar.dataset.bron : (bewaar.querySelector('.rb-bewaar__naam').value.trim() || 'Concept 11 december');
+  var m = bewaar.dataset.modus, w = document.querySelector('.rb-wagen[data-modus="' + m + '"]'), bijwerken = bewaar.querySelector('[name="rb-bewaar"]:checked').value === 'bijwerken';
+  var naam = bijwerken ? bewaar.querySelector('.rb-bewaar__kies').value : (bewaar.querySelector('.rb-bewaar__naam').value.trim() || 'Concept 11 december'), basis = naam, i = 2;
+  if (!bijwerken) while (CONCEPTEN[naam]) naam = basis + ' (' + i++ + ')';   /* een nieuw concept overschrijft nooit een bestaand */
   CONCEPTEN[naam] = { modus: m, waarden: wagenWaarden(m) };
   conceptRegels(naam, w.querySelector('.rb-ko__stuks').textContent, w.querySelector('.rb-ko__totaal').innerHTML, '11 dec 2026', m);
   var legen = bewaar.querySelector('.rb-bewaar__legen').checked;
@@ -3390,8 +3398,8 @@ bewaar.querySelector('form').addEventListener('submit', function (e) {
   /* één regel met vinkje; dat de winkelwagen leeg is, zie je aan de teller (Dennis, 11 december) */
   if (legen) {   /* de winkelwagen is leeg: naar de lijst, het concept staat bovenaan */
     var pg = document.getElementById('rb-conceptorders'); toon('conceptorders'); window.scrollTo(0, 0);
-    wagenMelding(pg, '<b>' + esc(naam) + (bijwerken ? ' bijgewerkt' : ' bewaard als conceptorder') + '</b>', pg.querySelector('.rb-akop').nextSibling, true);
-  } else wagenMelding(w, '<b>' + esc(naam) + (bijwerken ? ' bijgewerkt' : ' bewaard') + ' bij <a href="#" class="lnk" data-ga="conceptorders">Conceptorders</a></b>', null, true);   /* vinkje uit: wie verder wil, blijft hier */
+    wagenMelding(pg, '<b>' + esc(naam) + (bijwerken ? ' overschreven' : ' bewaard als conceptorder') + '</b>', pg.querySelector('.rb-akop').nextSibling, true);
+  } else wagenMelding(w, '<b>' + esc(naam) + (bijwerken ? ' overschreven' : ' bewaard') + ' bij <a href="#" class="lnk" data-ga="conceptorders">Conceptorders</a></b>', null, true);   /* vinkje uit: wie verder wil, blijft hier */
 });
 function conceptTerug() {
   var c = CONCEPTEN[conceptNu], w = document.querySelector('.rb-wagen[data-modus="' + c.modus + '"]'), n = parseInt(w.querySelector('.rb-ko__stuks').textContent, 10) || 0;
