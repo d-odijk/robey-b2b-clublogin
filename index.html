@@ -1888,7 +1888,8 @@ html { scrollbar-gutter:stable; }   /* vaste ruimte voor de scrollbalk: een kort
 .rb-saldo .rb-saldoblok__rij { grid-column:1 / -1; }
 .rb-gsaldo__uitleg { margin:8px 0 0; font-size:var(--robey-text-14); }   /* Clubgegevens: hier past de hele regel */
 /* Clubgegevens als Mijn gegevens in fase 1 versie 2 (letterlijk overgenomen); de blokken onder elkaar, ook op desktop (Dennis, 14 december) */
-.rb-gkaart .rb-gdl--lijst { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 24px; }
+.rb-gkaart .rb-gdl--lijst { display:grid; grid-template-columns:120px minmax(0,1fr); gap:6px 24px; }   /* vaste labelbreedte: in elk blok begint de tekst op dezelfde plek (Dennis, 14 december) */
+@media (min-width:768px) { .rb-gkaart .rb-gdl--lijst { grid-template-columns:160px minmax(0,1fr); } }
 .rb-gkaart .rb-gdl--lijst dt { margin:0; font-weight:400; color:var(--robey-color-gray-6); }
 .rb-gkaart .rb-gdl--lijst dd { margin:0; }
 .rb-saldo .rb-saldoblok__uitleg { grid-column:1 / -1; margin:-2px 0 10px; }   /* los van de verdeling eronder */
