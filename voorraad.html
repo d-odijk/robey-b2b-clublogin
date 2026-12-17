@@ -1985,7 +1985,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
 [data-druk-model="letters"] .rb-druk__plek { cursor:pointer; }
 .rb-druk__plek.is-licht rect { fill:var(--robey-color-gold); stroke:var(--robey-color-gold); }
 .rb-druk__plek.is-licht text { fill:var(--robey-color-white); }
-.rb-druk__keus { width:100%; height:44px; padding:0 36px 0 12px; border:1px solid var(--robey-color-gray-3); border-radius:var(--robey-radius-small); font:inherit; font-size:var(--robey-text-14); color:var(--robey-color-gray-6); -webkit-appearance:none; appearance:none;
+.rb-druk__keus { width:100%; height:44px; padding:0 36px 0 12px; border:1px solid var(--robey-color-gray-3); border-radius:var(--robey-radius-small); font:inherit; font-size:var(--robey-text-16); color:var(--robey-color-gray-6); -webkit-appearance:none; appearance:none;
   background:var(--robey-color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; }
 .rb-druk__plekrij.is-aan .rb-druk__keus { color:var(--robey-color-black); border-color:var(--robey-color-black); }
 .rb-druk__keus:focus-visible { outline:2px solid var(--robey-color-black); outline-offset:2px; }
@@ -1999,7 +1999,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
 @media (min-width:1200px) {
   [data-druk-model="letters"] .rb-druk__kop, [data-druk-model="letters"] .rb-druk__body { column-gap:64px; }
   .rb-druk__keus, .rb-druk__plekrij .rb-druk__tekst { height:40px; }
-  .rb-druk__plekrij .rb-druk__tekst { font-size:var(--robey-text-14); }
+  .rb-druk__keus, .rb-druk__plekrij .rb-druk__tekst { font-size:var(--robey-text-14); }
   .rb-druk__opties.rb-druk__opties--letters { grid-template-columns:max-content minmax(0, max-content); justify-content:start; column-gap:32px; }
   .rb-druk__opties--letters .rb-druk__groep + .rb-druk__groep { margin-top:0; }
 }
@@ -2970,6 +2970,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('animationend', function (e) { if (e.animationName === 'rb-licht') e.target.classList.remove('is-licht'); });
 
 function wagenGeleegd(m) {
+  stapNaar(document.querySelector('.rb-wagen[data-modus="' + m + '"]'), 1);
   if (!document.querySelector('.rb-wagen.is-aan')) return;
   document.querySelector('.rb-wagen[data-modus="' + m + '"]').classList.add('is-geleegd'); wagenKies(m); herbereken(); window.scrollTo(0, 0);
 }
@@ -3651,8 +3652,9 @@ function spelersTel() {
   if (!document.querySelector('.rb-spelers__vraag').hidden) spelersVraag(true);
 }
 function spelersLeeg() {
-  var st = drukStaat(SP.w.dataset.modus, SP.art), kol = drukKolommen(st, SP.art), stuks = drukStukken(SP.w, SP.art), n = drukIngevuld(st, kol, stuks);
-  if (!n || n === stuks.length) return null;
+  var st = drukStaat(SP.w.dataset.modus, SP.art), kol = drukKolommen(st, SP.art), stuks = drukStukken(SP.w, SP.art);
+  var iets = stuks.some(function (s) { return kol.some(function (o) { return ((st.spelers[s.sleutel] || {})[o.k] || '').trim(); }); });
+  if (!iets || drukIngevuld(st, kol, stuks) === stuks.length) return null;
   return 'Niet alle ' + spelersLabel(drukLeegKol(st, kol, stuks)).toLowerCase() + ' zijn ingevuld.';
 }
 function spelersMarkeer() { document.querySelectorAll('.rb-spelers [data-sp]').forEach(function (x) { x.classList.toggle('is-leeg', !x.value.trim()); }); }
@@ -3675,7 +3677,7 @@ document.addEventListener('click', function (e) {
   if ((t = e.target.closest('.rb-wagen .rb-ko__terug'))) { var wt = t.closest('.rb-wagen'); stapNaar(wt, +wt.dataset.clubstap - 1); return; }
   if ((t = e.target.closest('.rb-wagen .rb-ko__knop'))) {
     e.preventDefault(); var w = t.closest('.rb-wagen'), nu = +w.dataset.clubstap;
-    if (nu < 3) naarStap(w, nu + 1); else if (overzichtKlaar(w)) stapNaar(w, 4);
+    if (nu < 3 || overzichtKlaar(w)) naarStap(w, nu + 1);
     return;
   }
   if ((t = e.target.closest('[data-ov-stap]'))) {
