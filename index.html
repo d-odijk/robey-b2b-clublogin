@@ -2770,6 +2770,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') docu
 document.addEventListener('scroll', function () { document.querySelectorAll('.rb-mp').forEach(function (x) { x.remove(); }); }, true);
 function toon(id, kies) {
   document.querySelectorAll('.rb-wagen.is-geleegd').forEach(function (w) { w.classList.remove('is-geleegd'); });
+  if (id === 'cart') document.querySelectorAll('.rb-wagen').forEach(function (w) { stapNaar(w, 1); });
   if (!document.getElementById('rb-' + id)) return;
   document.querySelectorAll('.rb-wagen .rb-wk.is-nul').forEach(function (k) { k.hidden = true; }); herbereken();
   document.querySelectorAll('.rb-mx__max').forEach(function (m) { m.remove(); });
@@ -3197,7 +3198,7 @@ document.addEventListener('click', function (e) {
 });
 function opnieuwZet(b, wijze) {
   var w = document.querySelector('.rb-wagen[data-modus="' + b.dataset.kies + '"]'), oud = w.querySelector('.rb-opnieuwmelding'); if (oud) oud.remove();
-  toon('cart', b.dataset.kies); stapNaar(w, 1);
+  toon('cart', b.dataset.kies);
   wagenMelding(w, '<b>Order ' + b.dataset.opnieuw + (wijze === 'toevoegen' ? ' is toegevoegd aan je winkelwagen' : ' staat weer in je winkelwagen') + '</b>' + (b.dataset.kies === 'voorraad' ? bewaar.dataset.voorraad : ''), null, 'grijs');
   window.scrollTo(0, 0);
 }
@@ -3307,7 +3308,7 @@ function conceptTerug() {
 function conceptZet(wijze) {
   var c = CONCEPTEN[conceptNu], erbij = wijze === 'toevoegen', w = document.querySelector('.rb-wagen[data-modus="' + c.modus + '"]');
   wagenZet(c.modus, c.waarden, erbij);
-  toon('cart', c.modus); stapNaar(w, 1);
+  toon('cart', c.modus);
   wagenMelding(w, '<b>' + esc(conceptNu) + (erbij ? ' is toegevoegd aan je winkelwagen' : ' staat in je winkelwagen') + '</b>' + (c.modus === 'voorraad' ? bewaar.dataset.voorraad : ''), null, 'grijs');
   window.scrollTo(0, 0);
 }
@@ -3511,7 +3512,7 @@ function ovCel(v, x, kleur) {
   var c = v.closest('.robey-cell').cloneNode(true), a = document.createElement('span');
   a.className = 'robey-cell__input'; a.textContent = x; a.dataset.staat = v.dataset.staat; a.dataset.max = v.dataset.max || '';
   c.querySelector('.robey-cell__input').replaceWith(a); c.dataset.kleurnaam = kleur;
-  c.querySelector('.rb-celinfo').removeAttribute('tabindex');
+  var i = c.querySelector('.rb-celinfo'); if (i) i.removeAttribute('tabindex');
   return c.outerHTML;
 }
 function overzichtRender(w) {
