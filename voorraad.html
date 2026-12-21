@@ -2153,6 +2153,21 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
   [data-stappen="nummers"] .rb-stapregel__knop:not(.is-aan) .rb-stapregel__naam { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   [data-stappen="nummers"] .rb-stapregel__knop:not(.is-aan) { min-width:44px; justify-content:center; }
 }
+
+.rb-voet__rij { width:100%; text-align:left; }
+.rb-voet__rij svg, .rb-menu__klein[aria-expanded] svg { transition:transform .2s; }
+.rb-voet__rij[aria-expanded="true"] svg, .rb-menu__klein[aria-expanded="true"] svg { transform:rotate(180deg); }
+.rb-voet__accbody { padding:2px 0 14px; }
+.rb-menu__klein[aria-expanded] { width:100%; text-align:left; }
+.rb-menu__accountlinks { padding:0 16px 10px 32px; }
+.rb-menu__sublink { display:block; padding:7px 0; font-size:var(--robey-text-15); color:var(--robey-color-gray-6); }
+header .rb-pil--account svg:first-child { width:22px; height:22px; stroke-width:1.36; }
+@media (min-width:900px) { header .rb-pil--account svg:first-child { width:24px; height:24px; stroke-width:1.375; } }
+.rb-mx__body { background:var(--robey-color-white); }
+.rb-wk__rechts { margin-left:auto; }
+
+header .rb-pil--saldo svg:first-child { width:21px; height:21px; stroke-width:1.43; } header .rb-pil--saldo svg g { stroke-width:2.1; }
+@media (min-width:900px) { header .rb-pil--saldo svg:first-child { width:22px; height:22px; stroke-width:1.5; } header .rb-pil--saldo svg g { stroke-width:2.2; } }
 </style></head>
 <body>
 <header class="rb-header">
@@ -2168,8 +2183,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
     </div>
   </div>
   <div class="rb-paneel rb-saldo"><div class="rb-paneel__in"><div class="rb-saldo__kaart"><a href="#" class="rb-saldoblok" data-ga="gegevens"><span class="rb-saldoblok__label">Saldo</span><span class="rb-saldoblok__bedrag">&euro; 2.744,00</span><span class="rb-saldoblok__rij"><span>Sponsortegoed</span><span>&euro; 2.450,00</span></span><span class="rb-saldoblok__rij"><span>Kickbackfee</span><span>&euro; 294,00</span></span><span class="rb-saldoblok__rij rb-saldoblok__rij--advies"><span>Saldo op adviesprijs</span><span>&euro; 3.920,00</span></span></a></div></div></div>
-  <div class="rb-paneel rb-acc"><div class="rb-paneel__in"><div class="rb-acc__kaart"><div class="rb-acc__blok"><div class="rb-acc__naam">BSC 68</div><div class="rb-acc__club">via Voetbalshop Amersfoort</div></div><div class="rb-acc__blok rb-acc__blok--lijn"><a href="#" class="rb-acc__link" data-ga="account">Orders</a><a href="#" class="rb-acc__link" data-ga="conceptorders">Conceptorders</a><a href="#" class="rb-acc__link" data-ga="gegevens">Clubgegevens</a></div><a href="#" class="rb-saldoblok" data-ga="gegevens"><span class="rb-saldoblok__label">Saldo</span><span class="rb-saldoblok__bedrag">&euro; 2.744,00</span><span class="rb-saldoblok__rij"><span>Sponsortegoed</span><span>&euro; 2.450,00</span></span><span class="rb-saldoblok__rij"><span>Kickbackfee</span><span>&euro; 294,00</span></span><span class="rb-saldoblok__rij rb-saldoblok__rij--advies"><span>Saldo op adviesprijs</span><span>&euro; 3.920,00</span></span></a>
-    <div class="rb-acc__uitrij"><a href="#" class="rb-acc__uit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Uitloggen</a></div>
+  <div class="rb-paneel rb-acc"><div class="rb-paneel__in"><div class="rb-acc__kaart"><div class="rb-acc__blok"><div class="rb-acc__naam">BSC 68</div><div class="rb-acc__club">via Voetbalshop Amersfoort</div></div><div class="rb-acc__blok rb-acc__blok--lijn"><a href="#" class="rb-acc__link" data-ga="account">Orders</a><a href="#" class="rb-acc__link" data-ga="conceptorders">Conceptorders</a><a href="#" class="rb-acc__link" data-ga="gegevens">Clubgegevens</a><a href="#" class="rb-acc__link">Log uit</a></div><a href="#" class="rb-saldoblok" data-ga="gegevens"><span class="rb-saldoblok__label">Saldo</span><span class="rb-saldoblok__bedrag">&euro; 2.744,00</span><span class="rb-saldoblok__rij"><span>Sponsortegoed</span><span>&euro; 2.450,00</span></span><span class="rb-saldoblok__rij"><span>Kickbackfee</span><span>&euro; 294,00</span></span><span class="rb-saldoblok__rij rb-saldoblok__rij--advies"><span>Saldo op adviesprijs</span><span>&euro; 3.920,00</span></span></a>
   </div></div></div>
   <div class="rb-paneel rb-mc"><div class="rb-paneel__in"><div class="rb-mc__kaart">
     <div class="rb-mc__kop"><div class="rb-mc__titel">Mijn winkelwagens</div><div class="rb-mc__sub"><span class="rb-mc__sub-lang">Voorraad- en productieorders rond je apart af</span><span class="rb-mc__sub-kort">Elk apart af te rekenen</span></div></div>
@@ -2186,7 +2200,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
   <a href="#" class="rb-menu__groot" data-ga="plp">Catalogus <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
   <a href="#" class="rb-menu__groot rb-menu__groot--outlet" data-ga="outlet">Outlet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
   <div class="rb-menu__rest">
-    <a href="#" class="rb-menu__klein" data-ga="account">Mijn account <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></a>
+    <button type="button" class="rb-menu__klein" aria-expanded="false" aria-controls="rb-menu-account">Mijn account <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="rb-menu__accountlinks" id="rb-menu-account" hidden><a href="#" class="rb-menu__sublink" data-ga="account">Orders</a><a href="#" class="rb-menu__sublink" data-ga="conceptorders">Conceptorders</a><a href="#" class="rb-menu__sublink" data-ga="gegevens">Clubgegevens</a><a href="#" class="rb-menu__sublink">Log uit</a></div>
     <a href="#" class="rb-menu__klein" data-ga="downloads">Klantenservice</a>
     <a href="#" class="rb-menu__klein" data-ga="downloads">Retourneren</a>
     
@@ -2470,7 +2484,7 @@ textarea.rb-ov__invoer { height:auto; padding:10px 12px; resize:vertical; }
   <div class="rb-wrap rb-voet__raster">
     <div class="rb-voet__kolom rb-voet__kolom--retailer"><p class="rb-voet__kop">Leveringen via</p><ul class="rb-voet__lijst"><li><span class="rb-voet__regel">Voetbalshop Amersfoort<br>Leusderweg 12<br>3817 KA Amersfoort</span></li><li><a href="tel:+31334567890">033 456 78 90</a></li><li><a href="mailto:jesper@voetbalshopamersfoort.nl" class="rb-voet__mail">jesper@voetbalshopamersfoort.nl</a></li></ul></div>
     <div class="rb-voet__kolommen"><div class="rb-voet__kolom"><p class="rb-voet__kop">Account</p><ul class="rb-voet__lijst"><li><a href="#" data-ga="account">Orders</a></li><li><a href="#" data-ga="conceptorders">Conceptorders</a></li><li><a href="#" data-ga="gegevens">Clubgegevens</a></li></ul></div><div class="rb-voet__kolom"><p class="rb-voet__kop">Service</p><ul class="rb-voet__lijst"><li><a href="#">Klantenservice</a></li><li><a href="#">Levertijden en verzending</a></li><li><a href="#">Retourneren</a></li></ul></div></div>
-    <div class="rb-voet__accordeon"><div class="rb-voet__rij">Account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></div><div class="rb-voet__rij">Service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></div></div>
+    <div class="rb-voet__accordeon"><div class="rb-voet__acc"><button type="button" class="rb-voet__rij" aria-expanded="false" aria-controls="rb-voet-account">Account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="rb-voet__accbody" id="rb-voet-account" hidden><ul class="rb-voet__lijst"><li><a href="#" data-ga="account">Orders</a></li><li><a href="#" data-ga="conceptorders">Conceptorders</a></li><li><a href="#" data-ga="gegevens">Clubgegevens</a></li></ul></div></div><div class="rb-voet__acc"><button type="button" class="rb-voet__rij" aria-expanded="false" aria-controls="rb-voet-service">Service <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="rb-voet__accbody" id="rb-voet-service" hidden><ul class="rb-voet__lijst"><li><a href="#">Klantenservice</a></li><li><a href="#">Levertijden en verzending</a></li><li><a href="#">Retourneren</a></li></ul></div></div></div>
   </div>
   <div class="rb-wrap rb-voet__tussen"><span class="rb-voet__taal">Nederlands <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></div>
   <div class="rb-wrap"><div class="rb-voet__onder"><span>&copy; <span class="rb-voet__jaar">2026 </span>Robey Sportswear BV</span><span class="rb-voet__taalklein"><span class="rb-vlag rb-vlag--groot"></span> Nederlands</span><span class="rb-voet__onderlinks"><a href="#">Privacy</a><a href="#">Algemene voorwaarden</a></span></div></div>
@@ -3809,5 +3823,13 @@ document.addEventListener('keydown', function (e) {
 });
 document.querySelectorAll('.rb-wagen').forEach(function (w) { w.dataset.clubstap = '1'; });
 herbereken();
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.rb-voet__rij[aria-controls], .rb-menu__klein[aria-controls]');
+  if (!b) return;
+  var open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open);
+  document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+});
 </script>
 </body></html>
